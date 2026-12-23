@@ -58,6 +58,10 @@ export async function initDatabase(): Promise<void> {
   await sequelize.query('ALTER TABLE verified_users ADD COLUMN IF NOT EXISTS oauth_state TEXT');
   await sequelize.query('ALTER TABLE pending_verifications ENABLE ROW LEVEL SECURITY');
   await sequelize.query('ALTER TABLE verified_users ENABLE ROW LEVEL SECURITY');
+  await sequelize.query('GRANT USAGE ON SCHEMA public TO service_role');
+  await sequelize.query(
+    'GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.pending_verifications, public.verified_users TO service_role',
+  );
   await sequelize.query("NOTIFY pgrst, 'reload schema'");
   // sync() never alters existing tables, so the one-account-per-Roblox-ID rule is added here. NULLs (unverified
   // members) do not conflict. If this fails, duplicate robloxId rows already exist and must be cleaned up by hand.
