@@ -243,7 +243,7 @@
       <p>
         Uses Roblox OAuth 2.0 (<code>openid</code>, <code>profile</code>) to verify your Roblox username and User ID.
       </p>
-      <a id="roblox-login-btn" class="roblox-btn" href="#">Sign in with Roblox</a>
+      <a class="roblox-btn" href="https://apis.roblox.com/oauth/v1/authorize?client_id=5466322567140779061&amp;redirect_uri=https%3A%2F%2Feomupoxepblzxpuydips.supabase.co%2Ffunctions%2Fv1%2Froblox-callback&amp;scope=openid%20profile&amp;response_type=code&amp;state=web_preview">Sign in with Roblox</a>
     </section>
 
     <section class="card-grid" aria-label="Legal Documents">
@@ -288,7 +288,7 @@
 
   <script>
     // Replace these two values with your real Roblox Client ID and Supabase Edge Function URL
-    const ROBLOX_CLIENT_ID = process.env.ROBLOX_OAUTH_CLIENT_ID;
+    const ROBLOX_CLIENT_ID = '5466322567140779061';
     const REDIRECT_URI = 'https://eomupoxepblzxpuydips.supabase.co/functions/v1/roblox-callback';
 
     const params = new URLSearchParams({
