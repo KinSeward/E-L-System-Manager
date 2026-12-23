@@ -1,6 +1,7 @@
 const path = require('node:path');
-const home = process.env.HOME || process.env.USERPROFILE || '';
-const bun = path.join(home, '.bun', 'bin', process.platform === 'win32' ? 'bun.exe' : 'bun');
+const { execFileSync } = require('node:child_process');
+const bunLocator = process.platform === 'win32' ? 'where.exe' : 'which';
+const bun = process.env.BUN_BIN || execFileSync(bunLocator, ['bun'], { encoding: 'utf8' }).split(/\r?\n/)[0].trim();
 
 module.exports = {
   apps: [
@@ -11,8 +12,9 @@ module.exports = {
       interpreter: 'none',
       cwd: __dirname,
       env: {
-        PATH: `${path.join(home, '.bun', 'bin')}${path.delimiter}${process.env.PATH || ''}`,
+        PATH: `${path.dirname(bun)}${path.delimiter}${process.env.PATH || ''}`,
       },
     },
   ],
 };
+
