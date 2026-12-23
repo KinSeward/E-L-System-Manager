@@ -165,7 +165,7 @@ export function startWebServer(): boolean {
         return request.method === 'POST' ? handleVerifyWebhook(request) : new Response('Method not allowed', { status: 405 });
       }
       if (request.method !== 'GET') return new Response('Method not allowed', { status: 405 });
-      // Checked through the tunnel by src/lib/health.ts.
+      // Basic liveness endpoint.
       if (url.pathname === '/health') return new Response('ok');
       // The legal pages live on their own hostname (e.g. el.callistoinnovations.com).
       if (host === LEGAL_HOST) {

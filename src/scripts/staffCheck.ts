@@ -1,6 +1,6 @@
 // Runs the read-only main-group Staff tracker now instead of waiting for the daily 14:00 job: records who gained or
 // lost Staff since the last run (for the Staff Promotions dashboard) and posts any changes to the transactions
-// channel. Changes no Roblox ranks. Safe while the bot is running. The run is recorded in job_runs.
+// channel. Changes no Roblox ranks. Safe while the bot is running.
 //
 //   bun run staff:check
 import 'dotenv/config';

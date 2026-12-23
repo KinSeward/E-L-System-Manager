@@ -15,17 +15,15 @@ Two offsite copies at two separate companies, so neither one failing loses the b
 
 Every day at 07:17 UTC (or by hand: **Actions → db-backup → Run workflow**):
 
-1. `pg_dump` of the `public` schema (the bot's tables) and `reporting` (the Grafana views), over the Session
-   pooler with certificate checking on.
-2. Restores the dump into an empty Postgres and checks that `users`, `job_runs` and `el_events` exist and `users`
-   is not empty. A dump that doesn't restore fails the run.
+1. `pg_dump` of the `public` schema (the bot's tables), over the Session pooler with certificate checking on.
+2. Restores the dump into an empty Postgres and checks that `users` and `el_events` exist and `users` is not empty.
+   A dump that doesn't restore fails the run.
 3. Encrypts it with gpg (AES-256, symmetric) using `BACKUP_PASSPHRASE`. Only the encrypted file leaves the runner.
 4. Uploads `el-<UTC date and time>.dump.gpg` and its `.sha256` to `daily/` on R2 and on Drive, and on the 1st of the
    month to `monthly/` as well.
 5. Deletes `daily/` files older than 30 days and `monthly/` files older than 365 days, on each provider only after
    that day's upload to it succeeded. Drive puts them in its trash, which empties itself after 30 days.
-6. Writes a `job_runs` row with `job = 'db-backup'`, so the Grafana alerts on failed jobs cover backups. A failed run's
-   `error` names the failed steps and links the run. GitHub also emails you when a scheduled run fails.
+6. GitHub emails you when a scheduled run fails, and the failed run's logs identify the failed steps.
 
 The repo being private is fine: a run takes about 2 minutes, roughly 60 of the 2,000 free Actions minutes a month.
 
@@ -80,7 +78,7 @@ Repo → **Settings → Secrets and variables → Actions → New repository sec
 | `GDRIVE_TOKEN` | The JSON from `rclone authorize` |
 | `GDRIVE_FOLDER_ID` | The Drive folder ID |
 
-Then run the workflow by hand once and check that both providers got the file and `job_runs` got an `ok = true` row.
+Then run the workflow by hand once and check that both providers got the file.
 
 If Supabase moves to a new Postgres major version, update `PG_MAJOR` and the `postgres:` service image in the workflow
 to match (`SHOW server_version;` in the SQL editor).
@@ -109,9 +107,7 @@ You need the backup file, the passphrase, `gpg` (comes with Git for Windows, so 
      --dbname="postgresql://postgres.<ref>:<password>@<pooler-host>:5432/postgres?sslmode=require" el.dump
    ```
    `--single-transaction` means a failed restore changes nothing.
-3. In the Supabase SQL editor, re-run [`sql/reporting.sql`](../sql/reporting.sql) to put back Grafana's grants (the
-   dump leaves out privileges).
-4. Start the bot. On start it re-enables Row Level Security on every table.
+3. Start the bot. On start it re-enables Row Level Security on every table.
 
 ### Get back one table or a few rows
 Restore into a throwaway local database and copy out what you need:
