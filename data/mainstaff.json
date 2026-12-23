@@ -1,7 +1,0 @@
-{
-  "departments": [
-    { "name": "E&L", "groupId": 33827364, "minRank": 4, "maxRank": 6 },
-    { "name": "IR", "groupId": 33827365, "minRank": 4, "maxRank": 5 },
-    { "name": "G&R", "groupId": 33827361, "minRank": 5, "maxRank": 8 }
-  ]
-}

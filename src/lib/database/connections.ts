@@ -26,11 +26,6 @@ export const sequelize = new Sequelize(url, {
   dialectOptions: isLocal ? {} : { ssl: { require: true, rejectUnauthorized: true, ca: loadCa() } },
 });
 
-/** el_staff predates its department column; sync() won't add it to an existing table. */
-export async function addStaffDepartmentColumn(): Promise<void> {
-  await sequelize.query('ALTER TABLE el_staff ADD COLUMN IF NOT EXISTS "department" VARCHAR(255)');
-}
-
 /**
  * Creates any missing tables (never drops or alters existing ones) and turns on Row Level Security.
  *
@@ -69,7 +64,6 @@ export async function initDatabase(): Promise<void> {
     .query('CREATE UNIQUE INDEX IF NOT EXISTS users_roblox_id_unique ON users ("robloxId")')
     .catch((error) => console.error('Could not enforce unique Roblox IDs; fix duplicate users.robloxId rows:', error));
   await sequelize.query('ALTER TABLE token_logs ADD COLUMN IF NOT EXISTS "amount" INTEGER');
-  await addStaffDepartmentColumn();
   // The exam time limit was removed; drop its columns if an earlier version created them.
   await sequelize.query('ALTER TABLE exam_attempts DROP COLUMN IF EXISTS "expiresAt", DROP COLUMN IF EXISTS "bonusIndexes"');
   // One open exam attempt per member per exam, so a double-clicked panel can't start two.

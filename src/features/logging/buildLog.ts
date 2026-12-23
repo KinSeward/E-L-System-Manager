@@ -81,8 +81,13 @@ export async function buildlog(interaction: GuildCommandInteraction) {
     .addTextDisplayComponents(new TextDisplayBuilder().setContent(`-# ${FOOTER_TEXT}`))
     .addActionRowComponents(reviewButtons('buildlog', keyId));
 
+  let messageId: string;
   try {
-    await sendToChannel(interaction.guild, CHANNELS.BUILD_LOG_REVIEW, { components: [container], flags: MessageFlags.IsComponentsV2 });
+    const message = await sendToChannel(interaction.guild, CHANNELS.BUILD_LOG_REVIEW, {
+      components: [container],
+      flags: MessageFlags.IsComponentsV2,
+    });
+    messageId = message.id;
   } catch (error) {
     console.error('Failed to post build log for review', error);
     await BuildLog.destroy({ where: { keyId } });
@@ -95,7 +100,7 @@ export async function buildlog(interaction: GuildCommandInteraction) {
     subjectId: user.id,
     amount: tier.reward,
     refId: keyId,
-    meta: { logType: 'build', tier: tier.name, assistants: assistants.length },
+    meta: { logType: 'build', tier: tier.name, assistants: assistants.length, channelId: CHANNELS.BUILD_LOG_REVIEW, messageId },
   });
   await interaction.editReply('Build Log Submitted.').catch(() => console.log('Bot timed out'));
 }

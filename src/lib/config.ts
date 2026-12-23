@@ -59,20 +59,6 @@ export interface GroupRolebind {
 
 export const grouprolebinds = readJson<GroupRolebind[]>('grouprolebinds.json').filter((bind) => bind.groupId && bind.roleId);
 
-/**
- * A department whose ranks earn Staff in the main group (the main group promotes them itself). The Staff tracker
- * (src/lib/mainStaff.ts) only uses this to record which department a new Staff member came from. A department with a
- * null range is ignored.
- */
-export interface StaffDepartment {
-  name: string;
-  groupId: number;
-  minRank: number | null;
-  maxRank: number | null;
-}
-
-export const staffDepartments = readJson<{ departments: StaffDepartment[] }>('mainstaff.json').departments;
-
 export function getMedal(type: string, id: string): MedalDefinition {
   return medaljson[type as MedalType][id][0];
 }

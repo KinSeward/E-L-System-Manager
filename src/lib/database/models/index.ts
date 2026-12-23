@@ -211,23 +211,6 @@ TraineeTicker.init(
   { sequelize, modelName: 'TraineeTicker', tableName: 'trainee_tickers' },
 );
 
-/**
- * Roblox accounts holding Staff in the main group as of the last Staff tracker run (src/lib/mainStaff.ts). Read-only
- * tracking: the bot compares this with the group to record who gained or lost Staff, and never changes a rank.
- */
-export class StaffTracker extends TimestampedModel<InferAttributes<StaffTracker>, InferCreationAttributes<StaffTracker>> {
-  declare robloxId: string;
-  /** The data/mainstaff.json department that last earned them Staff, so a demotion can say which one they left. */
-  declare department: CreationOptional<string | null>;
-}
-StaffTracker.init(
-  {
-    robloxId: { type: DataTypes.STRING, primaryKey: true },
-    department: { type: DataTypes.STRING, allowNull: true },
-  },
-  { sequelize, modelName: 'StaffTracker', tableName: 'el_staff' },
-);
-
 /** Job counters used for automatic medals. */
 export type JobCounter = 'RIS' | 'BT' | 'RMP' | 'RS' | 'ME';
 
@@ -353,19 +336,7 @@ export type EventKind =
   | 'nitro_boost'
   | 'temp_role_granted'
   /** refId is the drive id. meta: rolesRemoved, kicked, failures. */
-  | 'verify_drive_finished'
-  /**
-   * The Staff tracker saw one member gain or lose main-group Staff (src/lib/mainStaff.ts). refId is the Roblox ID,
-   * subjectId the linked Discord ID if any. meta: action ('promote' gained Staff, 'demote' lost it), source 'scan', and
-   * department (+ departmentRank on promote) from data/mainstaff.json when known. Rows from before the bot stopped
-   * syncing (2026-11) may also have track, untrack or failed actions, other sources, dryRun, attempted and error.
-   */
-  | 'main_staff_synced'
-  /**
-   * One Staff tracker run. meta: mode 'observe', checked (Staff now), promote, demote, baseline (first run after the
-   * switch; no per-member events). Older sync runs have dryRun and track/untrack/none/failed counts instead of mode.
-   */
-  | 'main_staff_scan';
+  | 'verify_drive_finished';
 
 /**
  * Append-only history for the stats dashboard (src/lib/events.ts). Pending logs are deleted when reviewed and balances

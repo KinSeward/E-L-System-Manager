@@ -37,7 +37,7 @@ const PRIVACY_HTML = `<!doctype html>
   <li><strong>Discord account information:</strong> your Discord user ID, and the server roles needed to run commands and assign ranks.</li>
   <li><strong>Roblox account information:</strong> if you link an account with <code>/logging verify</code>, your Roblox user ID and username, confirmed through Roblox's official sign-in (OAuth). We never see your Roblox password, and we do not keep the access token Roblox returns once the check is done.</li>
   <li><strong>Activity records:</strong> tokens, job and log counts, medals, exam and trainee progress, temporary roles, suspensions, shop purchases and casino balances and history.</li>
-  <li><strong>Messages in log channels:</strong> the bot reads messages posted in designated logging channels (for example “Token Log” and “Build Log” posts) to record the activity they describe. It does not store the content of other messages.</li>
+  <li><strong>Messages in log channels:</strong> the bot stores the channel and message IDs of submitted token and build logs with their activity records. If a log remains pending for more than 36 hours, the bot replies to its post every 12 hours until it is reviewed. It does not store the content of other messages.</li>
 </ul>
 
 <h2>How we use it</h2>

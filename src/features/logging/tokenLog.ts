@@ -75,12 +75,14 @@ export async function tokenlog(interaction: GuildCommandInteraction) {
       .addMediaGalleryComponents(new MediaGalleryBuilder().addItems(evidenceUrls.map((url) => new MediaGalleryItemBuilder().setURL(url))))
       .addTextDisplayComponents(new TextDisplayBuilder().setContent(`-# ${FOOTER_TEXT}`));
 
+  let messageId: string;
   try {
-    await sendToChannel(interaction.guild, CHANNELS.TOKEN_LOG_REVIEW, {
+    const message = await sendToChannel(interaction.guild, CHANNELS.TOKEN_LOG_REVIEW, {
       components: [buildContainer().addActionRowComponents(reviewButtons('tokenlog', keyId))],
       flags: MessageFlags.IsComponentsV2,
       allowedMentions: { parse: [] },
     });
+    messageId = message.id;
   } catch (error) {
     console.error('Failed to post token log for review', error);
     await TokenLog.destroy({ where: { keyId } });
@@ -94,7 +96,7 @@ export async function tokenlog(interaction: GuildCommandInteraction) {
     subjectId: user.id,
     amount: reward,
     refId: keyId,
-    meta: { logType: 'token', duty, assistants: assistants.length },
+    meta: { logType: 'token', duty, assistants: assistants.length, channelId: CHANNELS.TOKEN_LOG_REVIEW, messageId },
   });
 
   // The archive copy is for the record only; failing to post it should not undo the submission.

@@ -11,8 +11,7 @@
     "commands:clear": "bun src/scripts/clearCommands.ts",
     "db:sync": "bun src/scripts/syncdb.ts",
     "db:migrate": "bun databasemigration.ts",
-    "db:import-legacy": "bun src/scripts/importLegacyTokens.ts",
-    "staff:check": "bun src/scripts/staffCheck.ts"
+    "db:import-legacy": "bun src/scripts/importLegacyTokens.ts"
   },
   "keywords": [],
   "author": "",

@@ -8,8 +8,6 @@ export const ROBLOX_GROUP_ID = 33827364;
 export const MAIN_GROUP_ID = 33161058;
 /** Lowest main-group rank that keeps synced roles: 2 = Intern (Member/Test Subject are 1). */
 export const MAIN_GROUP_MIN_RANK = 2;
-/** Main-group Staff rank. The main group sets it itself; the bot only watches who gains and loses it (src/lib/mainStaff.ts). */
-export const MAIN_GROUP_STAFF_RANK = 3;
 
 export const ROLES = {
   EL: '1213878454865502258',

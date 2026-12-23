@@ -7,17 +7,69 @@ import { CHANNELS, ROLES } from '../constants';
 import { sequelize } from '../database/connections';
 import { requireRole, sendToChannel } from '../discord';
 import * as roblox from '../roblox';
-import { JobTracker, Medal, Suspended, TempRole, TraineeTicker, UserData, CasinoAccount } from '../database/models';
+import { BuildLog, CasinoAccount, Event, JobTracker, Medal, Suspended, TempRole, TokenLog, TraineeTicker, UserData } from '../database/models';
 import type { JobCounter } from '../database/models';
 import { recordEvent } from '../events';
 import { runJob } from './runJob';
 import { tickVerifyDrive } from '../verifyDrive';
-import { recordStaffChanges } from '../mainStaff';
+import { Op } from 'sequelize';
 
 /** The most members one daily refresh may purge. A bigger purge is almost certainly a mistake, so it alerts instead. */
 const PURGE_LIMIT = 25;
 /** Discord errors that mean the member is really gone: left the server, or deleted their account. */
 const GONE_CODES = new Set<number>([RESTJSONErrorCodes.UnknownMember, RESTJSONErrorCodes.UnknownUser]);
+/** Pending logs are treated as unread after this delay; Discord does not expose message read status to bots. */
+const LOG_REVIEW_BUMP_DELAY_MS = 36 * 60 * 60 * 1000;
+
+async function bumpStaleLogs(guild: Guild): Promise<void> {
+  const cutoff = new Date(Date.now() - LOG_REVIEW_BUMP_DELAY_MS);
+  const [buildLogs, tokenLogs] = await Promise.all([
+    BuildLog.findAll(),
+    TokenLog.findAll(),
+  ]);
+  const pendingLogs = [
+    ...buildLogs.filter(({ createdAt }) => createdAt <= cutoff).map(({ keyId }) => ({ keyId, logType: 'build' as const })),
+    ...tokenLogs.filter(({ createdAt }) => createdAt <= cutoff).map(({ keyId }) => ({ keyId, logType: 'token' as const })),
+  ];
+  if (pendingLogs.length === 0) return;
+
+  const submissionEvents = await Event.findAll({
+    attributes: ['refId', 'meta'],
+    where: { kind: 'log_submitted', refId: { [Op.in]: pendingLogs.map(({ keyId }) => keyId) } },
+  });
+  const eventsByLogId = new Map<string, (typeof submissionEvents)[number]>();
+  for (const event of submissionEvents) {
+    if (event.refId) eventsByLogId.set(event.refId, event);
+  }
+
+  const failedLogIds: string[] = [];
+  for (const log of pendingLogs) {
+    const meta = eventsByLogId.get(log.keyId)?.meta;
+    if (
+      !meta ||
+      meta.logType !== log.logType ||
+      typeof meta.channelId !== 'string' ||
+      typeof meta.messageId !== 'string'
+    ) {
+      console.warn(`Cannot bump pending ${log.logType} log ${log.keyId}: original review message reference is missing`);
+      continue;
+    }
+
+    try {
+      const channel = await guild.channels.fetch(meta.channelId);
+      if (!channel?.isSendable()) throw new Error(`Channel ${meta.channelId} is missing or cannot receive messages`);
+      const originalMessage = await channel.messages.fetch(meta.messageId);
+      await originalMessage.reply({
+        content: `Reminder: this ${log.logType} log has been awaiting review for more than 36 hours.`,
+        allowedMentions: { parse: [] },
+      });
+    } catch (error) {
+      console.error(`Failed to bump pending ${log.logType} log ${log.keyId}`, error);
+      failedLogIds.push(log.keyId);
+    }
+  }
+  if (failedLogIds.length > 0) throw new Error(`Could not bump pending logs: ${failedLogIds.join(', ')}`);
+}
 
 export function startScheduledJobs(guild: Guild) {
   // SUSPENDED USER CHECKER
@@ -57,17 +109,6 @@ export function startScheduledJobs(guild: Guild) {
           }
         }
       }
-    }),
-    null,
-    true,
-    `America/New_York`,
-  );
-
-  // MAIN-GROUP STAFF TRACKER (read-only: records who gained or lost Staff in the main group, for the dashboard)
-  const mainStaffRefresh = new CronJob(
-    `0 0 14 * * *`,
-    runJob('main-staff', async () => {
-      await recordStaffChanges(guild);
     }),
     null,
     true,
@@ -369,6 +410,15 @@ export function startScheduledJobs(guild: Guild) {
       }
       await sendToChannel(guild, CHANNELS.DATABASE_REFRESH, { content: `Last refreshed at <t:${Math.floor(Date.now() / 1000)}:F>` });
     }),
+    null,
+    true,
+    `America/New_York`,
+  );
+
+  // Replies to each still-pending log every 12 hours after the 36-hour review window.
+  const logReviewBumpRefresh = new CronJob(
+    `0 0 */12 * * *`,
+    runJob('log-review-bumps', () => bumpStaleLogs(guild)),
     null,
     true,
     `America/New_York`,
