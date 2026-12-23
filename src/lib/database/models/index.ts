@@ -404,6 +404,44 @@ Event.init(
   },
 );
 
+/** One run of a scheduled job (src/lib/jobs/runJob.ts). finishedAt is null while it runs or if the bot died mid-run. */
+export class JobRun extends Model<InferAttributes<JobRun>, InferCreationAttributes<JobRun>> {
+  declare id: CreationOptional<number>;
+  declare job: string;
+  declare startedAt: CreationOptional<Date>;
+  declare finishedAt: CreationOptional<Date | null>;
+  declare ok: CreationOptional<boolean | null>;
+  declare error: CreationOptional<string | null>;
+}
+JobRun.init(
+  {
+    id: { type: DataTypes.BIGINT, primaryKey: true, autoIncrement: true },
+    job: { type: DataTypes.STRING, allowNull: false },
+    startedAt: { type: DataTypes.DATE, defaultValue: DataTypes.NOW, allowNull: false },
+    finishedAt: { type: DataTypes.DATE, defaultValue: null, allowNull: true },
+    ok: { type: DataTypes.BOOLEAN, defaultValue: null, allowNull: true },
+    error: { type: DataTypes.TEXT, defaultValue: null, allowNull: true },
+  },
+  { sequelize, modelName: 'JobRun', tableName: 'job_runs', timestamps: false, indexes: [{ fields: ['job', 'startedAt'] }] },
+);
+
+/** Latest result of each health check (src/lib/health.ts), one row per check. Grafana alerts on these. */
+export class HealthCheck extends Model<InferAttributes<HealthCheck>, InferCreationAttributes<HealthCheck>> {
+  declare name: string;
+  declare ok: boolean;
+  declare detail: CreationOptional<string | null>;
+  declare checkedAt: Date;
+}
+HealthCheck.init(
+  {
+    name: { type: DataTypes.STRING, primaryKey: true },
+    ok: { type: DataTypes.BOOLEAN, allowNull: false },
+    detail: { type: DataTypes.TEXT, defaultValue: null, allowNull: true },
+    checkedAt: { type: DataTypes.DATE, allowNull: false },
+  },
+  { sequelize, modelName: 'HealthCheck', tableName: 'health_checks', timestamps: false },
+);
+
 export type VerifyDriveStatus = 'staged' | 'active' | 'awaiting_confirm' | 'running' | 'done' | 'cancelled';
 
 /**
