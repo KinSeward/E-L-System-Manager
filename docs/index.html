@@ -288,7 +288,7 @@
 
   <script>
     // Replace these two values with your real Roblox Client ID and Supabase Edge Function URL
-    const ROBLOX_CLIENT_ID = `${process.env.ROBLOX_OAUTH_CLIENT_ID}`;
+    const ROBLOX_CLIENT_ID = process.env.ROBLOX_OAUTH_CLIENT_ID;
     const REDIRECT_URI = 'https://eomupoxepblzxpuydips.supabase.co/functions/v1/roblox-callback';
 
     const params = new URLSearchParams({
