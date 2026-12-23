@@ -1,0 +1,23 @@
+# Secrets
+.env
+
+# Dependencies
+node_modules/
+
+# Databases (contain member data: Discord IDs, Roblox accounts, token balances)
+*.sqlite
+*.sqlite3
+*.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+prod-ca-2021.crt
+clearCommands.ts
+qaAccessCheck.ts

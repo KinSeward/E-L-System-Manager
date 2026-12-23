@@ -1,0 +1,1145 @@
+{
+  "title": "C.I. Engineering & Logistics - Specialist Exam",
+  "totalQuestions": 77,
+  "optionsPerQuestion": 4,
+  "correctAnswersPerQuestion": 1,
+  "questions": [
+    {
+      "id": 1,
+      "category": "Self Defence",
+      "question": "You are restocking at the Docks when an intern jumps into the driver's seat of your Cargo Truck. There are no Rangers nearby. What do you do?",
+      "options": {
+        "A": "Warn them twice, then wait for IR to arrive",
+        "B": "Use lethal force without warning to recover the vehicle",
+        "C": "Only fire once they have injured you",
+        "D": "Abandon the truck and post it in #hostage-incidents"
+      },
+      "correctAnswer": "B",
+      "explanation": "Rule 3.1.3: if a Intern is attempting to steal or has stolen your vehicle, lethal force is authorised without warnings to recover it."
+    },
+    {
+      "id": 2,
+      "category": "Self Defence",
+      "question": "While repairing a fence inside the Exclusion Zone, a Survivor shoots and injures you. Two Island Rangers are close by. What are you allowed to do?",
+      "options": {
+        "A": "Nothing, because Rangers are nearby",
+        "B": "Return fire and pursue the survivor",
+        "C": "Return fire to defend yourself",
+        "D": "Wait until you are less than 50% health before returning fire"
+      },
+      "correctAnswer": "C",
+      "explanation": "Rules 3.4.1–3.4.3: once a Survivor injures you, you may return fire even with IR nearby, but only to defend yourself and escape. You must not pursue or retaliate."
+    },
+    {
+      "id": 3,
+      "category": "Self Defence",
+      "question": "You spawn in and see a Survivor walking around inside the Logistics Depot. What is the correct response?",
+      "options": {
+        "A": "Engage with lethal force immediately",
+        "B": "Retreat outside and radio for IR",
+        "C": "Engage only if they attack you",
+        "D": "Only a Specialist Logistics Technician+ may engage them"
+      },
+      "correctAnswer": "A",
+      "explanation": "Rule 3.4.4: Survivors inside the Logistics Depot (E&L spawn) may be engaged with lethal force immediately, without prior injury or warning."
+    },
+    {
+      "id": 4,
+      "category": "Self Defence",
+      "question": "A Junior Logistics Technician on your team pulls out a C-9 to shoot back at a Survivor firing at your group. What do you tell them?",
+      "options": {
+        "A": "That's fine, it's self-defence",
+        "B": "That's fine as long as IR approve it on the radio",
+        "C": "Let them finish and then inform them that they are to retreat and not engage with lethal force",
+        "D": "Stop and tell them that the C-9 is restricted to Logistics Technician+, so they should retreat instead"
+      },
+      "correctAnswer": "D",
+      "explanation": "Rule 3.5: guns may only be used by Logistics Technician+ for self-defence (the C-9 is also restricted to Logistics Technician+). Rule 3.4: prioritise retreating."
+    },
+    {
+      "id": 5,
+      "category": "Self Defence",
+      "question": "A G&R member sits in your Staff Jeep and refuses to get out after you've clearly told them to. They are not threatening you. What may you do?",
+      "options": {
+        "A": "Use lethal force; CI personnel refusing to leave a vehicle count as trying to steal it",
+        "B": "Use reasonable force to remove them; lethal force only if they threaten you or try to steal the vehicle",
+        "C": "Don't use any force; report them instead, as force on CI personnel is never allowed",
+        "D": "Use reasonable force to remove them; lethal force once they've been warned twice"
+      },
+      "correctAnswer": "B",
+      "explanation": "Rule 3.3.3: if CI personnel refuse to leave your vehicle after being clearly told to, reasonable force is authorised. Lethal force only if they pose an immediate threat or try to steal it."
+    },
+    {
+      "id": 6,
+      "category": "Self Defence",
+      "question": "During an RMP your Island Ranger disconnects and a carnivore starts charging at you and its night. What should you do?",
+      "options": {
+        "A": "Hide in a bush, wait for it to turn day, and build around your position to protect yourself from the carnivore",
+        "B": "Fire your Flare Gun to scare it",
+        "C": "Stand still and wait for it to lose interest",
+        "D": "Get to high ground, hide in bushes or get into water; use lethal force only as a last resort"
+      },
+      "correctAnswer": "D",
+      "explanation": "Rules 3.2.2 and 3.2.2.1: with no IR available, lethal force on a charging carnivore is a last resort only. You must take every measure to avoid it, such as high ground, bushes, rivers or lakes."
+    },
+    {
+      "id": 7,
+      "category": "Self Defence",
+      "question": "An Asset breaches containment near HSP while you are on a catwalk it cannot reach. What is the correct response?",
+      "options": {
+        "A": "Shoot it before it gets further away",
+        "B": "Stay clear, radio it in and keep to lethal regulations",
+        "C": "Chase it in the Response Unit to keep it in sight",
+        "D": "Place deployables around HSP to contain the asset in a general area."
+      },
+      "correctAnswer": "B",
+      "explanation": "Rule 3.2.1: lethal force against a breached Asset is a last resort, only when you can't escape or reach IR and face an immediate threat to your life."
+    },
+    {
+      "id": 8,
+      "category": "Self Defence",
+      "question": "A group of Survivors is blocking the road to RCP-A. No Rangers are around and they haven't attacked anyone. What do you do?",
+      "options": {
+        "A": "Don't engage; Radio it in, and wait for IR to deal with it",
+        "B": "Warn them twice, then use lethal force if they don't move",
+        "C": "Engage them, as blocking a route E&L use counts as a threat",
+        "D": "Place barricades to box them in until IR arrive"
+      },
+      "correctAnswer": "A",
+      "explanation": "Rule 3.1: if Survivors are blocking off an area, simply leave and wait for IR. Rule 3.4: avoid engaging. Rule 5.1: vehicles must never be used as weapons."
+    },
+    {
+      "id": 9,
+      "category": "The Reserve",
+      "question": "You and two Logistics Technicians want to run an RC. You've requested IR over the radio several times and none are available. What now?",
+      "options": {
+        "A": "Go anyway, since the no-IR exception covers this",
+        "B": "Go if a Senior+ leads the patrol",
+        "C": "Go up to IR and request an escort",
+        "D": "Go if you only remain within eyeshot of RCP"
+      },
+      "correctAnswer": "C",
+      "explanation": "Rule 4.1.3: the no-IR exception only allows travel to an existing location such as an Outpost or FOB. It does not permit RCs, Reserve Construction or other escorted duties."
+    },
+    {
+      "id": 10,
+      "category": "The Reserve",
+      "question": "After repeated radio requests, no Island Rangers are available. Which of these may you do on the Reserve WITHOUT an escort?",
+      "options": {
+        "A": "Resource collection within eyeshot of RCP",
+        "B": "Go as long as you have 4 people and a Senior Logistics Technician+ leading",
+        "C": "A short RMP with another E&L",
+        "D": "Travelling to an existing FOB"
+      },
+      "correctAnswer": "D",
+      "explanation": "Rules 4.1.3–4.1.4: only travel to an existing location (Outpost or FOB) is allowed without IR, and only when an escort genuinely can't be arranged."
+    },
+    {
+      "id": 11,
+      "category": "The Reserve",
+      "question": "Five E&L members are heading out to collect resources in one Response Unit with one Junior Ranger. Is this allowed?",
+      "options": {
+        "A": "Yes: at least 1 IR per vehicle is needed",
+        "B": "Yes: as long as you have one Logistics Technicians+ as its above the rangers escort limits",
+        "C": "No, you must split into two vehicles",
+        "D": "No, you also need a Combat Engineer"
+      },
+      "correctAnswer": "A",
+      "explanation": "Rule 4.1.2 and the Resource Collection card: at least 1 IR per vehicle entering the Reserve. Multiple E&L may travel in the same vehicle with just 1 IR."
+    },
+    {
+      "id": 12,
+      "category": "The Reserve",
+      "question": "An RMP is leaving in a Response Unit AND a Staff Jeep. What is the minimum number of Island Rangers needed?",
+      "options": {
+        "A": "One, as long as they are a member of Reserve Wardens",
+        "B": "Two, as long as they separate into each vehicle",
+        "C": "Four, if it is only Junior Rangers, as to comply with the escort limits",
+        "D": "Two, as long as there is a combat engineer driving"
+      },
+      "correctAnswer": "B",
+      "explanation": "RMP card: at least 1 IR is required for every vehicle entering the Reserve. Two vehicles means at least 2 IR."
+    },
+    {
+      "id": 13,
+      "category": "The Reserve",
+      "question": "You're about to leave the Exclusion Zone for an RMP and you're still in your Technician Overalls. What should you do?",
+      "options": {
+        "A": "Nothing, helmets are optional so the uniform doesn't matter",
+        "B": "Put your reserve outfit into your inventory and only change once you are outside the Exclusion Zone",
+        "C": "Change into your appropriate Reserve uniform before leaving, and announce leaving the EZ on the radio",
+        "D": "Change into your appropriate Reserve uniform, helmet is optional"
+      },
+      "correctAnswer": "C",
+      "explanation": "Rule 2.2: the Reserve uniform and helmet must be worn before leaving the Exclusion Zone. The Token Economy card reminds you to use the radio when leaving and entering the EZ."
+    },
+    {
+      "id": 14,
+      "category": "Hostage Situations",
+      "question": "Survivors take you hostage and demand that you drive them to the Docks in a Staff Jeep. What do you do?",
+      "options": {
+        "A": "Drive them there",
+        "B": "Refuse to spawn any vehicle",
+        "C": "Spawn the staff jeep and open any barriers",
+        "D": "Spawn the Staff Jeep"
+      },
+      "correctAnswer": "D",
+      "explanation": "Hostage rules: you may spawn vehicles, but you must not drive (you sit in a passenger seat) and must never spawn a Cargo Truck."
+    },
+    {
+      "id": 15,
+      "category": "Hostage Situations",
+      "question": "A hostage-taker demands that you open the HSP containment gate. What do you do?",
+      "options": {
+        "A": "Refuse; opening containment doors or gates is forbidden",
+        "B": "Open it, as a hostage you may do whatever keeps you alive",
+        "C": "Open it, but radio IR first so they can respond",
+        "D": "Refuse, unless you've been held for over 20 minutes"
+      },
+      "correctAnswer": "A",
+      "explanation": "Hostage rules: opening containment doors/gates is on the Don't list."
+    },
+    {
+      "id": 16,
+      "category": "Hostage Situations",
+      "question": "You are taken hostage again, 4 days after your last hostage incident. What must you do?",
+      "options": {
+        "A": "Comply with their demands as normal",
+        "B": "Reset or deliberately kill yourself, then post it in #hostage-incidents",
+        "C": "Comply, then post it in #hostage-incidents",
+        "D": "Comply, then DM a Supervisor afterwards"
+      },
+      "correctAnswer": "B",
+      "explanation": "Hostage rules: if you've been taken hostage within the past 7 days you must reset or deliberately kill yourself. Every hostage situation must be posted in #hostage-incidents."
+    },
+    {
+      "id": 17,
+      "category": "Hostage Situations",
+      "question": "Your captors want you to build 8 barricades across a road. What may you do?",
+      "options": {
+        "A": "Build all 8 as your limit is 10",
+        "B": "Refuse, building is forbidden while you're a hostage",
+        "C": "Build deployables",
+        "D": "Build all 8 and repair them afterwards"
+      },
+      "correctAnswer": "C",
+      "explanation": "Hostage rules: you may build deployables whereve"
+    },
+    {
+      "id": 18,
+      "category": "Hostage Situations",
+      "question": "You've been held hostage for around 30 minutes and your captors are distracted. What are your options?",
+      "options": {
+        "A": "You may now escape, but you must not use your firearm",
+        "B": "You may use your firearm, but only once IR are on their way",
+        "C": "You must reset now, as you've been held for over 20 minutes",
+        "D": "You may now use your firearm in self-defence"
+      },
+      "correctAnswer": "D",
+      "explanation": "Hostage rules: after 20 minutes you may choose to use your firearm in self-defence, and you should escape if it's safe. Every hostage situation goes in #hostage-incidents."
+    },
+    {
+      "id": 19,
+      "category": "Restocking",
+      "question": "While you're out on an RMP, a Junior Logistics Technician asks if they can order a Cargo Ship and restock inside the Exclusion Zone. What do you tell them?",
+      "options": {
+        "A": "Ignore them, as you are on the reserve",
+        "B": "Authorise them to conduct the restock as long as they screenshare it to you",
+        "C": "They don't need permission, as Juniors may order Cargo Ships and drive trucks within the Exclusion Zone",
+        "D": "You cannot authorise the restock if you are not assisting"
+      },
+      "correctAnswer": "C",
+      "explanation": "Junior Logistics Technicians may order Cargo Ships and operate Cargo/Fuel Trucks within the Exclusion Zone. Driving a truck on the Reserve to resupply an Outpost/FOB is still Logistics Technician+ with an escort."
+    },
+    {
+      "id": 20,
+      "category": "Restocking",
+      "question": "Halfway through a delivery you suddenly have to leave the game. What should you do?",
+      "options": {
+        "A": "Despawn the truck so Survivors can't take the supplies",
+        "B": "Tell another E&L to carry on and log you as an assistant",
+        "C": "Tell a Senior+ straight away and explain the situation",
+        "D": "Park the truck somewhere safe and finish it when you're back"
+      },
+      "correctAnswer": "C",
+      "explanation": "Resupply rules (Seeing Operations Through): never abandon a delivery without a valid reason. If you can't finish, notify a Senior+ immediately. Never claim tokens for an unfinished delivery."
+    },
+    {
+      "id": 21,
+      "category": "Restocking",
+      "question": "Five E&L members help deliver a 120-crate restock to HSP, and all five unloaded crates. How should the token-log be done?",
+      "options": {
+        "A": "One log naming the three members who claim the reward; the other two help without tokens",
+        "B": "One log listing all five, each receiving 30 tokens",
+        "C": "Two logs, one with three members and one with two, so each log stays within the limit",
+        "D": "One log listing all five, with the 30 tokens split between them"
+      },
+      "correctAnswer": "A",
+      "explanation": "Restock Team Limits: any number of E&L may help, but a maximum of 3 can receive tokens, and the log must say who is claiming. The limit covers the whole restock, so splitting it into more logs is prohibited."
+    },
+    {
+      "id": 22,
+      "category": "Restocking",
+      "question": "Your recording software crashed before a large restock, so you're using screenshots instead. Which of these is NOT one of the required screenshots?",
+      "options": {
+        "A": "The Shipping panel showing the order amount",
+        "B": "The cargo ship arriving at the Docks",
+        "C": "The Cargo Truck parked back at the Docks after the delivery",
+        "D": "The island supplies stockpile before unloading"
+      },
+      "correctAnswer": "C",
+      "explanation": "Token Economy (Large Restock): the screenshots are the Shipping panel order, the ship arriving, at least one of the truck driving to the destination, and the stockpile before and after unloading. A photo of the truck after the run is not one of them."
+    },
+    {
+      "id": 23,
+      "category": "Restocking",
+      "question": "You and one helper deliver 95 crates to RCP-A. What can each of you claim?",
+      "options": {
+        "A": "30 tokens each, as a Large Restock",
+        "B": "10 tokens each, as a Small Restock",
+        "C": "10 tokens each, since the 30 tokens are split between you",
+        "D": "Nothing, deliveries under 100 crates don't qualify for a large restock"
+      },
+      "correctAnswer": "B",
+      "explanation": "Token Economy: a Small Restock is 30-99 crates and is worth 10 tokens. A Large Restock needs 100+ crates. Up to 3 active helpers can each earn the reward."
+    },
+    {
+      "id": 24,
+      "category": "Restocking",
+      "question": "A Reserve Outpost is running low on supplies. You're a Logistics Technician with the Cargo Truck loaded. How do you get it there?",
+      "options": {
+        "A": "Drive it there without an escort, since its an outpost not an FOB",
+        "B": "Hand it to a Specialist+, as only they may drive trucks on the Reserve",
+        "C": "Leave the truck; trucks can't go on the Reserve, so move the crates in a Response Unit",
+        "D": "Drive the truck there with an escort guiding it"
+      },
+      "correctAnswer": "D",
+      "explanation": "Outpost/FOB Resupplying: driving a truck on the Reserve to restock or refuel is restricted to Logistics Technician+ and the truck must be guided by an escort. The no-IR exception for travelling to an existing Outpost doesn't cover a restock."
+    },
+    {
+      "id": 25,
+      "category": "Restocking",
+      "question": "Survivors are fighting around the Docks just as your cargo ship arrives. What do you do with the Cargo Truck?",
+      "options": {
+        "A": "Leave it until docks is safe again",
+        "B": "Drive it out quickly before the Survivors can take it",
+        "C": "Drive it, as long as an IR rides in the passenger seat",
+        "D": "Run over the survivors to prevent them from getting the cargo truck"
+      },
+      "correctAnswer": "A",
+      "explanation": "Cargo Truck card: it should not be used unless the Exclusion Zone is stabilised, and it is only for restocking. Rule 5.1: E&L must use vehicles appropriately and never as weapons."
+    },
+    {
+      "id": 27,
+      "category": "Restocking",
+      "question": "You deliver 2,400 litres of fuel to a Fuel Tank deployable and couldn't record a video. What do you claim, and with what evidence?",
+      "options": {
+        "A": "10 tokens, with screenshots of the tank before, during and after refuelling",
+        "B": "5 tokens, with the Shipping panel order, ship arriving, truck driving, and the fuel stock before and after",
+        "C": "10 tokens, with the Shipping panel order, ship arriving, truck driving, and the fuel stock before and after",
+        "D": "15 tokens, with screenshots of the tank before, during and after refuelling"
+      },
+      "correctAnswer": "C",
+      "explanation": "Fuel Restock: 2,001-4,000 litres is worth 10 tokens. Deliveries of 1,000+ litres use the same five screenshots as a cargo restock. Before/during/after shots are only for deliveries under 1,000 litres."
+    },
+    {
+      "id": 28,
+      "category": "Restocking",
+      "question": "You're sent to restock a feeder that needs meat. The dinosaurs are awake and standing right next to it. What's the best approach?",
+      "options": {
+        "A": "Ask G&R to move the dinosaurs away from the feeder before you go in",
+        "B": "Take a meat crate from a Food Cabinet and wait until they move away or fall asleep",
+        "C": "Take a meat crate and go straight in; getting eaten is no big deal",
+        "D": "Take a meat crate and go in now, with an IR covering you with their weapon"
+      },
+      "correctAnswer": "B",
+      "explanation": "Feeder Resupplying: pick the correct food type at a Food Cabinet. The best time is when the dinosaurs are far away or asleep. Getting eaten isn't a big deal, but you must not play recklessly or unprofessionally."
+    },
+    {
+      "id": 29,
+      "category": "Build-Logging",
+      "question": "During one RMP your team builds 2 bridges and a watchtower. How is this logged?",
+      "options": {
+        "A": "One Build-Log for all the construction, plus the RMP token-log",
+        "B": "One Build-Log for the bridges and one build-log for the watchtower, plus the RMP token-log",
+        "C": "Only the RMP token-log, as construction on an RMP is covered by it",
+        "D": "One Build-Log for the construction, plus a separate token-log for the build reward"
+      },
+      "correctAnswer": "A",
+      "explanation": "Build-Logging: construction during an organised activity goes in one Build-Log (2 bridges + 1 watchtower on one RMP = 1 Build-Log). Construction rewards are claimed through the Build-Log, so no separate token-log is needed for them. The RMP itself is claimed with a token-log."
+    },
+    {
+      "id": 30,
+      "category": "Build-Logging",
+      "question": "You started an RCP-A rebuild. X placed 12 deployables, Y placed 4 and repaired the gate, and Z directed traffic around the build. Who do you list as helpers for the Build-Log reward?",
+      "options": {
+        "A": "X and Y",
+        "B": "X only",
+        "C": "X, Y and Z",
+        "D": "X and Z"
+      },
+      "correctAnswer": "B",
+      "explanation": "Build-Logging: the engineer who started the build submits the log, and a helper must build at least 5 deployables to qualify for the reward. Repairs or other support don't count towards the 5."
+    },
+    {
+      "id": 31,
+      "category": "Build-Logging",
+      "question": "You start a build with 5 CI staff in the server. By the time you finish, only 2 are left. What happens?",
+      "options": {
+        "A": "No Build-Log is needed, since it won't earn tokens",
+        "B": "You submit the Build-Log and it still qualifies, because 3 staff were there at the start",
+        "C": "You wait until 3 staff are back, then submit the Build-Log for tokens",
+        "D": "You still submit the Build-Log, but it won't qualify for tokens"
+      },
+      "correctAnswer": "D",
+      "explanation": "Server Requirements: at least 3 CI staff must be present when construction starts AND when it finishes. If it drops below 3, the build must still be logged, but it won't earn tokens."
+    },
+    {
+      "id": 32,
+      "category": "Build-Logging",
+      "question": "Which of these Build-Logs would be rejected for missing evidence?",
+      "options": {
+        "A": "A Shift + LMB map overview covering the build, and an in-game shot with the player list, your keycard name and rank, and the build",
+        "B": "Both required screenshots, plus an extra close-up of the build",
+        "C": "Two in-game screenshots, each showing the build, the player list with usernames and your keycard name and rank",
+        "D": "Both required screenshots, with more evidence added later through Open Discussion"
+      },
+      "correctAnswer": "C",
+      "explanation": "Required Evidence: every Build-Log needs a map overview (Shift + LMB selection covering the whole build) AND an in-game screenshot. Two in-game shots don't replace the map overview. Extra evidence is allowed, including through Open Discussion."
+    },
+    {
+      "id": 33,
+      "category": "Build-Logging",
+      "question": "Your RCP-A rebuild sits at 58 points, just under the Large Build tier. Which of these is a valid reason to add more deployables?",
+      "options": {
+        "A": "The new parking area has no lighting for traffic at night",
+        "B": "Reaching the Large Build tier at 61 points",
+        "C": "Getting every helper up to 5 deployables so they qualify",
+        "D": "Using up the supplies you delivered so they don't sit unused"
+      },
+      "correctAnswer": "A",
+      "explanation": "Deployables and Building Rewards: every build must serve a practical purpose. Placing deployables to reach a tier or to qualify helpers is a false claim and risks a permanent E&L blacklist."
+    },
+    {
+      "id": 34,
+      "category": "Geothermal",
+      "question": "After the Geothermal Plant is repaired, a Junior Logistics Technician wants to put barricades and a Sentry Gun around it to stop further sabotage. What do you tell them?",
+      "options": {
+        "A": "Only the barricades; the Sentry Gun needs Logistics Technician+",
+        "B": "Both are fine, the Geothermal Plant is a high-security area",
+        "C": "Neither; building at the Geothermal Plant is Logistics Technician+ only",
+        "D": "Both are fine, as long as a Specialist+ is with them"
+      },
+      "correctAnswer": "C",
+      "explanation": "Geothermal Maintenance and Reserve Construction: building at the Geothermal Plant counts as Reserve Construction and is restricted to Logistics Technician+. Juniors can do maintenance there but cannot build."
+    },
+    {
+      "id": 35,
+      "category": "Deployables",
+      "question": "G&R asks you to place around 30 deployables inside Atrium-C for a test. What do you do?",
+      "options": {
+        "A": "Place up to 25, as that's the limit inside a containment",
+        "B": "Place them and leave them up for future tests",
+        "C": "Refuse, G&R must place their own test deployables",
+        "D": "Place them, and remove them once the test is finished"
+      },
+      "correctAnswer": "D",
+      "explanation": "There is no longer a deployable limit for G&R tests. Field Tests: deployables placed for a test are removed once the experiment ends."
+    },
+    {
+      "id": 36,
+      "category": "Deployables",
+      "question": "An Island Ranger asks you to build a bridge from the Radio Tower to AT-A / RCP-B so Rangers can get there faster. What do you do?",
+      "options": {
+        "A": "Build it, since IR requests take priority",
+        "B": "Refuse, Bridges to RCP-B are no longer allowed",
+        "C": "Refuse, Bridges to AT-A are not allowed without fortifications",
+        "D": "Build it, then remove it once the patrol is over"
+      },
+      "correctAnswer": "B",
+      "explanation": "Deployables (bad building examples): a bridge connecting to RCP-B is strictly prohibited, even if requested by Island Rangers. RCP-B has been permanently removed. Watchtowers near the Radio Tower are encouraged."
+    },
+    {
+      "id": 37,
+      "category": "Deployables",
+      "question": "RCP-A already has 3 Fuel Tank deployables. For a big operation you want to add 2 more. What can you do?",
+      "options": {
+        "A": "Add only one, the limit is 4 Fuel Tanks per location",
+        "B": "Add both, the limit is 6 at Checkpoints",
+        "C": "Add both, as long as one stays empty as a spare",
+        "D": "Add both once a Supervisor approves a build-request"
+      },
+      "correctAnswer": "A",
+      "explanation": "Building Rules: a maximum of 4 Fuel Tank deployables may be placed in a single location (e.g. only 4 at RCP-A)."
+    },
+    {
+      "id": 38,
+      "category": "Deployables",
+      "question": "You're placing Sentry Guns at HSP right next to a G&R testing area. What must you do?",
+      "options": {
+        "A": "Use the Engineer Tablet to set them to target Survivors and Assets",
+        "B": "Don't place them, Sentry Guns aren't allowed near testing areas",
+        "C": "Leave them on default settings, G&R will configure them",
+        "D": "Use the Engineer Tablet to set them to target Survivors only"
+      },
+      "correctAnswer": "D",
+      "explanation": "Rank Restrictions (Logistics Technician): when placing turrets near testing locations, make sure they only target Survivors. The Engineer Tablet is used to configure deployed structures such as turrets."
+    },
+    {
+      "id": 39,
+      "category": "Deployables",
+      "question": "As a Logistics Technician, where are you NOT allowed to place a Sentry Gun?",
+      "options": {
+        "A": "A FOB",
+        "B": "Watchtower in Reserve",
+        "C": "The Geothermal Plant",
+        "D": "The Docks"
+      },
+      "correctAnswer": "B",
+      "explanation": "Rank Restrictions: Sentry Guns can only be placed at Outposts, FOBs and high-security areas such as the Docks, HSP, CI Base, RCP and the Geothermal Plant. A standalone watchtower on the Reserve is none of these."
+    },
+    {
+      "id": 40,
+      "category": "Deployables",
+      "question": "While fortifying RCP-A, a teammate wants to add a Locker and a Resource Receptacle. Which of these may be placed?",
+      "options": {
+        "A": "Both of them",
+        "B": "Only the Resource Receptacle",
+        "C": "Only the Locker",
+        "D": "Neither of them"
+      },
+      "correctAnswer": "C",
+      "explanation": "Building Rules: Lockers can be placed at Checkpoints, Outposts and FOBs, but Resource Receptacles may only be placed at Outposts and FOBs. RCP-A is a Checkpoint."
+    },
+    {
+      "id": 41,
+      "category": "Electricity",
+      "question": "The lights at your build won't turn on. A teammate suggests running extra cables to every light. What do you do?",
+      "options": {
+        "A": "Check that the generator has fuel and that each light is wired once",
+        "B": "Check the generator has fuel, then add a second cable to each light",
+        "C": "Build a second generator and wire every light to both of them",
+        "D": "Check that each light is wired once, then move them closer to the generator"
+      },
+      "correctAnswer": "A",
+      "explanation": "Electricity: generators need fuel, and each deployable needs a wiring connection. Deployables (bad building examples): cables should be connected only once to each deployable; extra cables overload the server and can lead to a CI-wide blacklist."
+    },
+    {
+      "id": 42,
+      "category": "Signage",
+      "question": "You're setting up a traffic checkpoint at RCP-A. Which of these signs follows the signage rules?",
+      "options": {
+        "A": "A STOP sign on a straight stretch of road so drivers slow down",
+        "B": "A sign saying \"G&R ONLY\" to keep the road clear of traffic",
+        "C": "Several warning signs across the road so drivers can't miss them",
+        "D": "A STOP sign where vehicles are expected to stop at the barrier"
+      },
+      "correctAnswer": "D",
+      "explanation": "Signage Regulations: traffic signs follow their real-world meaning (1.5); signs must not obstruct roads (1.4); and signs that impersonate other departments or create unnecessary restrictions are misuse (1.7)."
+    },
+    {
+      "id": 43,
+      "category": "Reserve Construction",
+      "question": "A Ranger asks you over the radio to set up a Reserve Outpost. What do you do?",
+      "options": {
+        "A": "Build it, a Ranger+ is enough to request one",
+        "B": "Refuse, as only a Senior Ranger+ can request an Outpost",
+        "C": "Ask a Specialist Ranger+ over the radio whether they want the Outpost",
+        "D": "Build it, as long as a Logistics Supervisor+ approves it"
+      },
+      "correctAnswer": "C",
+      "explanation": "Reserve Outposts: an Outpost must be requested by an Island Ranger holding Specialist Ranger+, and E&L may ask a Specialist Ranger+ over the radio. Field Ranger+ is the requirement for a FOB, not an Outpost."
+    },
+    {
+      "id": 44,
+      "category": "Reserve Construction",
+      "question": "A FOB has served its purpose and the operation host asks for it to be disbanded. What must happen?",
+      "options": {
+        "A": "Leave it standing in case it's needed again, but announce it on the radio",
+        "B": "Announce the disbandment on the radio and remove or relocate anything Survivors could use",
+        "C": "Remove anything Survivors could use; only Outposts need a radio announcement",
+        "D": "Announce it on the radio, but leave the Sentry Guns to guard what's left"
+      },
+      "correctAnswer": "B",
+      "explanation": "FOB After Completion: the establishment and disbandment of a FOB must be announced over the radio, and all equipment that could be used by Survivors must be removed or relocated before it's abandoned. Building Rules: remove or relocate the FOB when it's no longer needed."
+    },
+    {
+      "id": 45,
+      "category": "Reserve Construction",
+      "question": "G&R requests a Field Test. The team will travel in a Response Unit, a Staff Jeep and a Cargo Truck. What is the minimum escort?",
+      "options": {
+        "A": "1 G&R member and 3 IR",
+        "B": "1 G&R member and 1 IR",
+        "C": "1 G&R member and 2 IR",
+        "D": "3 IR, G&R don't need to come"
+      },
+      "correctAnswer": "A",
+      "explanation": "Field Tests: at least 1 IR and 1 G&R member, plus at least 1 additional IR for every additional vehicle. Three vehicles means 3 IR."
+    },
+    {
+      "id": 46,
+      "category": "Specialist Duties",
+      "question": "As a Specialist, the Trainee you're mentoring asks to come on your RMP and help build a watchtower. What can you do?",
+      "options": {
+        "A": "Allow it, but only after their build-request is approved",
+        "B": "Allow it, as long as you clearly tell them it's an exception and keep it within E&L rules",
+        "C": "Refuse, unless a Senior Logistics Technician+ comes along with them",
+        "D": "Refuse, Trainees can only leave the Exclusion Zone with a Supervisor"
+      },
+      "correctAnswer": "C",
+      "explanation": "Rank Restrictions (Trainee): a Trainee must stay in the CB exclusion zone, and only build there, unless accompanied by a Senior Logistics Technician+. Specialists can no longer grant Trainee exceptions."
+    },
+    {
+      "id": 47,
+      "category": "Reserve Construction",
+      "question": "A Specialist Ranger has requested a Reserve Outpost. Which team meets the requirements to build it?",
+      "options": {
+        "A": "2 Junior Logistics Technicians and 2 Rangers",
+        "B": "2 Logistics Technicians and 1 Junior Ranger",
+        "C": "1 Logistics Technician and no IR, as the Outpost was already requested",
+        "D": "1 Combat Engineer and 1 Ranger"
+      },
+      "correctAnswer": "D",
+      "explanation": "Reserve Outposts: the team needs 1-2 E&L holding Logistics Technician+ (Combat Engineers count towards this) and 1-2 Island Rangers holding Ranger+."
+    },
+    {
+      "id": 48,
+      "category": "Geothermal",
+      "question": "The Geothermal Plant has just exploded after sabotage. A Junior Logistics Technician on your team wants to go in and start the repairs. What's correct?",
+      "options": {
+        "A": "They can't, Geothermal duties are Logistics Technician+ only",
+        "B": "They can, as long as they have 4 IR with them in 1 car and follow proper safety protocols",
+        "C": "They can, but they must put on a Geothermal Suit first",
+        "D": "They can, but only after IR have cleared the plant"
+      },
+      "correctAnswer": "C",
+      "explanation": "Geothermal Maintenance: the duty is restricted to Junior Logistics Technician+ (building there is Logistics Technician+). Always wear a Geothermal Suit when entering after an explosion; without one your character catches fire and dies."
+    },
+    {
+      "id": 49,
+      "category": "Geothermal",
+      "question": "The Geothermal Plant's console shows it running normally. A teammate wants to shut down the cooling system to check on the fans. What do you tell them?",
+      "options": {
+        "A": "Don't; it takes the whole island's power offline, so only do it when needed",
+        "B": "Go ahead, as long as everyone inside wears a Geothermal Suit",
+        "C": "Go ahead, as long as you announce it on the radio first",
+        "D": "Go ahead, as long as it's done quickly before the plant overheats"
+      },
+      "correctAnswer": "A",
+      "explanation": "Geothermal Maintenance: the entire island's power goes offline while the cooling system is under maintenance, so only shut it down when necessary, such as when the plant is overheating."
+    },
+    {
+      "id": 50,
+      "category": "Radio Towers",
+      "question": "During a thunderstorm, every message on the radio is scrambled and your in reserve. What is most likely wrong, and what do you do?",
+      "options": {
+        "A": "Wait it out, storm interference clears once the weather passes",
+        "B": "Report it to another E&L or IR",
+        "C": "Go check and see if the radio is damaged",
+        "D": "Wait for an IR escort first, as tower repairs can't be done without one"
+      },
+      "correctAnswer": "C",
+      "explanation": "Radio Towers: storms cause passive damage, and a destroyed tower scrambles all radio messages until it's repaired. It can be repaired with or without IR (IR recommended). Repairing it from 70% health or less is worth 5 tokens with before/after screenshots."
+    },
+    {
+      "id": 51,
+      "category": "Building Evaluation",
+      "image": "spec-rcp-1",
+      "question": "What best describes this RCP?",
+      "options": {
+        "A": "Lacks flexibility in road layout",
+        "B": "Organised Travel into sections which prevent trucks from entering",
+        "C": "Allows for good defence",
+        "D": "Generators are easily refillable"
+      },
+      "correctAnswer": "A",
+      "explanation": ""
+    },
+    {
+      "id": 52,
+      "category": "Building Evaluation",
+      "image": "spec-radiotower-1",
+      "question": "What best describes this Radio Tower build?",
+      "options": {
+        "A": "Watchtowers give IR high ground and a clear view over the tower",
+        "B": "Too many watchtowers, only one is allowed per location",
+        "C": "Unnecessary build, nothing at a Radio Tower needs defending",
+        "D": "Not allowed, building here needs a request from a Field Ranger+"
+      },
+      "correctAnswer": "A",
+      "explanation": "Deployables card: E&L are encouraged to build Watchtowers near the Radio Tower to give Island Rangers better visibility and easier access to elevated positions. Radio Towers are destructible, and losing one scrambles every radio message, so defending them serves a purpose. Watchtowers can be built anywhere on the Reserve without an IR request."
+    },
+    {
+      "id": 53,
+      "category": "Building Evaluation",
+      "image": "spec-docks-1",
+      "question": "What best describes this Docks Defence?",
+      "options": {
+        "A": "You are not allowed to build Turrets at docks",
+        "B": "Serves no purpose",
+        "C": "Open layout allows for vehicles to move freely",
+        "D": "Building can be used by survivors to attack docks"
+      },
+      "correctAnswer": "C",
+      "explanation": ""
+    },
+    {
+      "id": 54,
+      "category": "Building Evaluation",
+      "image": "spec-hsp-1",
+      "question": "What best describes these HSP defences?",
+      "options": {
+        "A": "You are not allowed to build Turrets at HSP",
+        "B": "Allows for a fortified respawn point",
+        "C": "Does not allow for vehicles to be spawned in, as the building will block it",
+        "D": "Too many Fuel tanks, you are only allowed to build 2 fuel tanks"
+      },
+      "correctAnswer": "B",
+      "explanation": ""
+    },
+    {
+      "id": 56,
+      "category": "Building Evaluation",
+      "image": "spec-rcp-2",
+      "question": "What best describes these RCP Bridge Defences?",
+      "options": {
+        "A": "Vehicles will not fit under the canpoy",
+        "B": "Build is too cluttered, you are not allowed to place deplorables inside of eachother",
+        "C": "Unnecessary Build, serves no real purpose",
+        "D": "Creates a gate that IR will be able to staff"
+      },
+      "correctAnswer": "D",
+      "explanation": ""
+    },
+    {
+      "id": 57,
+      "category": "Building Evaluation",
+      "image": "spec-road-1",
+      "question": "What best describes these CB barriers?",
+      "options": {
+        "A": "Allows for a spot to marshal traffic while keeping the road lit up",
+        "B": "Unnecessary Build, serves no real purpose and is just spam",
+        "C": "Should be built further down as you are not allowed to build this far up near Mountain Base",
+        "D": "Essential build otherwise people will fall off"
+      },
+      "correctAnswer": "B",
+      "explanation": ""
+    },
+    {
+      "id": 58,
+      "category": "Building Evaluation",
+      "image": "spec-hsp-2",
+      "question": "What best describes these HSP Gates?",
+      "options": {
+        "A": "Will prevent assets from breaching HSP",
+        "B": "Build is too spread out, and doesn't contain enough defenses",
+        "C": "You are not allowed to build this close to HSP, as it will scare assets",
+        "D": "Build has above the limit of watchtowers"
+      },
+      "correctAnswer": "B",
+      "explanation": ""
+    },
+    {
+      "id": 59,
+      "category": "Building Evaluation",
+      "image": "spec-rcp-3",
+      "question": "What best describes this RCP?",
+      "options": {
+        "A": "Traffic can flow freely",
+        "B": "Build is not defensible enough",
+        "C": "Barriers impede driving flow",
+        "D": "Useless deployables built"
+      },
+      "correctAnswer": "A",
+      "explanation": ""
+    },
+    {
+      "id": 60,
+      "category": "Building Evaluation",
+      "image": "spec-docks-2",
+      "question": "What best describes these Docks Defences?",
+      "options": {
+        "A": "You are not allowed to build sentries at Docks",
+        "B": "There must be 4 fuel tanks at every build ",
+        "C": "Allows for Cargo Trucks to easily pass through",
+        "D": "Cargo trucks will not be able to pass through"
+      },
+      "correctAnswer": "C",
+      "explanation": ""
+    },
+    {
+      "id": 61,
+      "category": "Chainsaw use",
+      "question": "You see someone deforesting CB. What do you do?",
+      "options": {
+        "A": "Ignore it, tree cutting is only restricted on the Reserve",
+        "B": "Help them, as long as the wood goes into a Resource Receptacle",
+        "C": "Report it to a Senior Ranger immediately",
+        "D": "Attempt to stop it safely and report it"
+      },
+      "correctAnswer": "D",
+      "explanation": ""
+    },
+    {
+      "id": 62,
+      "category": "Building Evaluation",
+      "image": "spec-cb-1",
+      "question": "How many tokens would you get for this build?",
+      "options": {
+        "A": "5 as it has 24 chain fences",
+        "B": "10 as it has 24 chain fences",
+        "C": "None as it was built without a build request",
+        "D": "None as it was build on a helipad"
+      },
+      "correctAnswer": "D",
+      "explanation": ""
+    },
+    {
+      "id": 63,
+      "category": "Geothermal",
+      "question": "The Geothermal Plant console shows that tampering has been detected, but the breakers haven't tripped. What do you do?",
+      "options": {
+        "A": "Nothing, but gather some Island Rangers to be ready to head over",
+        "B": "Gather some Island Rangers and head over there to repair the fans",
+        "C": "Put on a Geothermal Suit and start repairing the cooling fans",
+        "D": "Head to the plant straight away, since tampering means it's been sabotaged"
+      },
+      "correctAnswer": "A",
+      "explanation": "Tampering on its own doesn't need action. The breakers are likely to trip soon, so stay ready for a few seconds; if nothing happens, you're fine. Geothermal Maintenance: only shut down the cooling system when needed, such as when the plant is overheating."
+    },
+    {
+      "id": 64,
+      "category": "Chainsaw use",
+      "question": "You see another E&L member cutting down trees all around CB. They aren't building anything nearby. What do you do?",
+      "options": {
+        "A": "Ignore it, the trees in CB grow back",
+        "B": "Gather evidence and report them",
+        "C": "Ask them to stop, then let it go if they say a build is planned there later",
+        "D": "Ignore it, Junior Logistics Technician+ may cut trees in CB freely"
+      },
+      "correctAnswer": "B",
+      "explanation": "Rule 1.8: E&L may not cut down trees within the Exclusion Zone unless it's required for construction or authorised by a Senior+. Resource Collection: trees in the Exclusion Zone don't grow back."
+    },
+    {
+      "id": 65,
+      "category": "Chainsaw use",
+      "question": "A tree inside CB is directly in the way of a wall you're building at the Logistics Depot. What may you do?",
+      "options": {
+        "A": "Nothing, trees in CB can never be cut down",
+        "B": "Cut it down, and clear the trees around it for future builds",
+        "C": "Cut down that tree, since it's directly in the way of your build",
+        "D": "Cut it down, but only after a Senior+ approves it"
+      },
+      "correctAnswer": "C",
+      "explanation": "Rule 1.8: trees within the Exclusion Zone may be cut down when it's required for construction (or when a Senior+ authorises it). Only clear what's directly impacting the build, as the trees don't grow back."
+    },
+    {
+      "id": 66,
+      "category": "Chainsaw use",
+      "question": "A teammate wants to cut down trees inside CB to collect wood for a Resource Receptacle. What do you tell them?",
+      "options": {
+        "A": "Don't; CB trees are only cut for construction or with Senior+ authorisation",
+        "B": "That's fine, as long as they log it as a Resource Collection",
+        "C": "That's fine, but wood from CB doesn't count towards deposit tokens",
+        "D": "That's fine, as long as an IR is with them"
+      },
+      "correctAnswer": "A",
+      "explanation": "Rule 1.8 and Resource Collection: trees in the Exclusion Zone may only be cut to clear building space (or with Senior+ authorisation), as they don't grow back. Resources are collected on the Reserve with an IR escort."
+    },
+    {
+      "id": 67,
+      "category": "Electricity",
+      "question": "You see an E&L running a separate cable from the generator to every light and fence at their build. Nothing is wired twice. What do you do?",
+      "options": {
+        "A": "Nothing, wiring every deployable straight to the generator is the required method",
+        "B": "Let them know they can daisy-chain the deployables instead, then carry on",
+        "C": "Report them, as that many cables from one generator overloads the server",
+        "D": "Remove their cables and rewire it as a daisy chain for them"
+      },
+      "correctAnswer": "B",
+      "explanation": "Daisy-chaining isn't a regulation, but it saves a lot of cables, so it's worth telling them. Their wiring isn't against the rules either: the cable rule is about wiring the same deployable more than once. Deployables card: ask the engineer responsible for a build rather than changing it yourself."
+    },
+    {
+      "id": 68,
+      "category": "Electricity",
+      "image": "spec-electric-1",
+      "question": "What is wrong with this build?",
+      "options": {
+        "A": "Nothing, electrifying every fence makes the build more secure",
+        "B": "Razor wire can't be placed on top of an electrified fence",
+        "C": "The inner fences are electrified, so anyone working inside gets shocked",
+        "D": "Each electrified fence needs its own generator to stay powered"
+      },
+      "correctAnswer": "C",
+      "explanation": "The inner fences don't need to be electrified. Anyone who touches them gets shocked, which gets in the way of the people using the area. It's a common mistake, and a Specialist should spot it and tell the engineer that it's discouraged."
+    },
+    {
+      "id": 69,
+      "category": "Electricity",
+      "question": "An engineer is running a cable from the generator to every single panel of a long electric fence. What do you tell them?",
+      "options": {
+        "A": "Nothing, every panel needs its own cable to be powered",
+        "B": "Wire every second panel, as power only reaches the next one",
+        "C": "Split the fence between two generators so it stays powered",
+        "D": "They only need to wire one of the fences, not every panel"
+      },
+      "correctAnswer": "D",
+      "explanation": "Only one fence needs to be wired for the fence to be powered. Running a cable to every panel adds a lot of unnecessary cables. Deployables (bad building examples): needless cables overload the server."
+    },
+    {
+      "id": 70,
+      "category": "Conduct",
+      "question": "Another E&L keeps placing deployables in spots you think are badly placed, and it's starting to annoy you. What do you do?",
+      "options": {
+        "A": "Talk to them about it and explain why you think it should change",
+        "B": "Use reasonable force to move them away from the build",
+        "C": "Remove their deployables and rebuild it the way you want",
+        "D": "Shoot them so they respawn away from the build"
+      },
+      "correctAnswer": "A",
+      "explanation": "Talk it through. Rule 3.3: weapons may only be used against CI personnel when they've gone rogue and are attacking staff, or to deal with vehicle theft or someone refusing to leave your vehicle. Disagreeing about a build is none of these. Deployables card: ask the engineer responsible for a build rather than changing it yourself."
+    },
+    {
+      "id": 71,
+      "category": "Location Finding",
+      "question": "Where is this located on the map?",
+      "image": "spec-whereisit-1",
+      "options": {
+        "A": "G9",
+        "B": "H8",
+        "C": "C7",
+        "D": "E12"
+        
+      },
+      "correctAnswer": "A",
+      "explanation": "The best approach is to address the issue privately and explain the rules. This helps maintain a professional environment and encourages compliance without escalating conflicts."
+    },
+    {
+      "id": 72,
+      "category": "Location Finding",
+      "question": "Where is this located on the map?",
+      "image": "spec-whereisit-2",
+      "options": {
+        "A": "D6",
+        "B": "E13",
+        "C": "J12",
+        "D": "C9"
+      },
+      "correctAnswer": "C",
+      "explanation": "The correct location on the map is J12."
+    },
+    {
+      "id": 73,
+      "category": "Location Finding",
+      "question": "Where is this located on the map?",
+      "image": "spec-whereisit-3",
+      "options": {
+        "A": "C12",
+        "B": "H12",
+        "C": "F13",
+        "D": "B6"
+      },
+      "correctAnswer": "B",
+      "explanation": "The correct location on the map is H12."
+    },
+    {
+      "id": 74,
+      "category": "Location Finding",
+      "question": "Where is this located on the map?",
+      "image": "spec-whereisit-4",
+      "options": {
+        "A": "D6",
+        "B": "C10",
+        "C": "B9",
+        "D": "D12"
+      },
+      "correctAnswer": "B",
+      "explanation": "The correct location on the map is C10."
+    },
+    {
+      "id": 75,
+      "category": "Location Finding",
+      "question": "Where is this located on the map?",
+      "image": "spec-whereisit-5",
+      "options": {
+        "A": "F10",
+        "B": "B12",
+        "C": "F6",
+        "D": "G13"
+      },
+      "correctAnswer": "D",
+      "explanation": "The correct location on the map is G13."
+    },
+    {
+      "id": 76,
+      "category": "Location Finding",
+      "question": "Is this island a good spot to build an FOB?",
+      "image": "spec-fob-1",
+      "options": {
+        "A": "No, It is too large to be an FOB so it is an Outpost",
+        "B": "Yes, It is in a nice central location",
+        "C": "No, It is too small of a build location for an FOB",
+        "D": "You cannot build island-based FOBs"
+      },
+      "correctAnswer": "C",
+      "explanation": "This island is more outposted sized, not FOB."
+    },
+    {
+      "id": 77,
+      "category": "Location Finding",
+      "question": "Where is this located on the map?",
+      "image": "spec-whereisit-6",
+      "options": {
+        "A": "A10",
+        "B": "J13",
+        "C": "I11",
+        "D": "G9"
+      },
+      "correctAnswer": "B",
+      "explanation": "The correct location on the map is J13."
+    },
+    {
+      "id": 78,
+      "category": "Location Finding",
+      "question": "Where is this located on the map?",
+      "image": "spec-whereisit-7",
+      "options": {
+        "A": "H10",
+        "B": "F9",
+        "C": "D7",
+        "D": "E9"
+      },
+      "correctAnswer": "C",
+      "explanation": "The correct location on the map is D7."
+    }
+  ],
+  "written": [
+    {
+      "id": 1,
+      "category": "Restocking",
+      "prompt": "You are leading a 120-crate restock to HSP with 4 Junior Logistics Technicians. As you get to the Docks, Survivors start attacking your truck. Walk through what you do, from planning the restock through to submitting the token-log.",
+      "rubric": [
+        "Checks stockpiles before ordering and only orders what is needed",
+        "Waits for the Exclusion Zone to be stable before using the Cargo Truck",
+        "Juniors may order the Cargo Ship and drive trucks, but only within the Exclusion Zone",
+        "Retreats rather than escalating; lethal force is allowed if a Survivor tries to take the vehicle",
+        "Tells a Senior+ if the delivery can't be finished",
+        "At most 3 active helpers claim tokens, and the restock is not split into multiple logs",
+        "Provides full video or the five required screenshots"
+      ]
+    },
+    {
+      "id": 2,
+      "category": "Reserve Construction",
+      "prompt": "A Specialist Ranger asks you to set up a Reserve Outpost. Explain who you need, how you build it, how you log it, and what happens when the Outpost is no longer needed.",
+      "rubric": [
+        "A Specialist Ranger+ request is valid, and E&L may approve or deny it",
+        "Team of 1–2 Logistics Technician+ E&L (Combat Engineers count) and 1–2 Ranger+ IR",
+        "Build only what the Outpost needs and follow deployable restrictions (Lockers/Receptacles are allowed here)",
+        "One Build-Log for the whole Outpost",
+        "Announce the Outpost's establishment over the radio",
+        "On abandoning it: announce the disbandment and remove or relocate equipment Survivors could use"
+      ]
+    },
+    {
+      "id": 3,
+      "category": "Geothermal",
+      "prompt": "During a thunderstorm the Geothermal Plant is sabotaged, and at the same time all radio messages become scrambled. Explain how you handle both problems and what evidence you collect.",
+      "rubric": [
+        "Puts on a Geothermal Suit before entering after an explosion or when the temperature is high",
+        "Repairs the cooling fans and checks the central console",
+        "Only shuts down the cooling system when necessary, because the island's power goes offline",
+        "Recognises that the Radio Tower is likely damaged and repairs it (IR recommended, not required)",
+        "Evidence: a clip for preventing an overheat, and before/after screenshots for repairs",
+        "Prioritises sensibly and communicates with the team"
+      ]
+    },
+    {
+      "id": 4,
+      "category": "Specialist Duties",
+      "prompt": "A Trainee you are mentoring wants to come with you on an RMP and help build. As a Specialist, explain what you can allow and how you run it safely and within the rules.",
+      "rubric": [
+        "A Specialist can't grant a Trainee an exception; the Trainee may only leave the CB exclusion zone or build outside it with a Senior Logistics Technician+",
+        "Arranges for a Senior+ to come along, or keeps the Trainee in the CB exclusion zone",
+        "Reserve uniform and helmet before leaving the EZ, and the radio used when leaving and entering",
+        "At least 1 IR per vehicle",
+        "The Trainee follows the instructions of higher ranks",
+        "RMP requirements (3+ biomes) and a single Build-Log for construction on the RMP"
+      ]
+    },
+    {
+      "id": 5,
+      "category": "Token Economy",
+      "prompt": "You find out that two teammates plan to split a restock into two token-logs so that all five people who were there get tokens. What do you do, and why?",
+      "rubric": [
+        "Identifies that splitting a restock to get around the limit is prohibited",
+        "At most 3 active contributors may claim tokens for one restock",
+        "Talks to the teammates and stops it before it's submitted",
+        "Reports it to a Supervisor+ (Logistics Coordinator+ with evidence if it looks like forgery)",
+        "Mentions the consequences: denied claims, discipline, or a blacklist for false logs"
+      ]
+    },
+    {
+      "id": 6,
+      "category": "Reserve Construction",
+      "prompt": "G&R asks for a Field Test build on the Reserve, and the group will travel in 2 vehicles. Explain the requirements, how you build, and what happens afterwards.",
+      "rubric": [
+        "Field Test construction is Logistics Technician+ and must be requested by G&R",
+        "At least 1 G&R member and 2 IR (1 plus 1 per additional vehicle)",
+        "Builds only what the test needs, to G&R's specifications",
+        "Does not interfere with the test or its security",
+        "Removes the deployables after the experiment when required",
+        "Logs it: a Build-Log first, then a token-log with the same photos for the G&R test build reward"
+      ]
+    },
+    {
+      "id": 7,
+      "category": "Self Defence",
+      "prompt": "Mid-RMP, your only Island Ranger disconnects and a carnivore starts charging at you and your teammate. Describe exactly what you do.",
+      "rubric": [
+        "Tries to avoid using force first: high ground, bushes, rivers or lakes",
+        "Lethal force only as a last resort",
+        "Uses the radio and/or the Flare Gun (SOS mode, only one charge) to get help",
+        "Gets back to the Exclusion Zone or an existing Outpost/FOB rather than continuing the patrol without IR",
+        "Keeps the team together and keeps time on the Reserve to a minimum"
+      ]
+    },
+    {
+      "id": 8,
+      "category": "Specialist Duties",
+      "prompt": "A Junior Logistics Technician on your team wants to place Sentry Guns at a FOB and wire up the lights there. How do you handle it?",
+      "rubric": [
+        "Sentry Guns are Logistics Technician+ only, so the Junior can't place them",
+        "A FOB is a valid location for Sentry Guns",
+        "Near testing locations, sentries are set to target Survivors only (Engineer Tablet)",
+        "Each powered deployable is wired to the generator once, with no excess cables",
+        "The generator needs fuel (fuel can from a locker)",
+        "Explains the rule to the Junior rather than just overruling them"
+      ]
+    },
+    {
+      "id": 9,
+      "category": "Hostage Situations",
+      "prompt": "You are taken hostage by Survivors 3 days after your last hostage incident. They want you to drive them somewhere and open a containment gate. What do you do?",
+      "rubric": [
+        "Because it's within 7 days, you must reset or deliberately kill yourself",
+        "Would never drive a vehicle or open containment doors/gates as a hostage",
+        "Posts the incident in #hostage-incidents",
+        "Knows that complying within the 7 days is punishable"
+      ]
+    },
+    {
+      "id": 10,
+      "category": "Build-Logging",
+      "prompt": "You run a group rebuild of RCP-A with 3 helpers. Explain the logging from start to finish, including who submits, who gets listed and what evidence is needed.",
+      "rubric": [
+        "One Build-Log for the whole project, not one per section",
+        "The engineer who started the build submits it using /logging build-log",
+        "Only helpers who placed at least 5 deployables are listed",
+        "Map overview (Shift + LMB) and an in-game screenshot with usernames and keycard rank",
+        "At least 3 CI staff at the start and finish for tokens",
+        "No unnecessary deployables placed to reach a higher tier"
+      ]
+    }
+  ]
+}

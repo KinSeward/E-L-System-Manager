@@ -1,0 +1,45 @@
+{
+  "name": "engineeringlogistics",
+  "version": "1.0.0",
+  "main": "src/index.ts",
+  "scripts": {
+    "start": "bun src/index.ts",
+    "dev": "bun --watch src/index.ts",
+    "typecheck": "tsc",
+    "test": "bun test",
+    "format": "prettier --write src",
+    "commands:clear": "bun src/scripts/clearCommands.ts",
+    "db:sync": "bun src/scripts/syncdb.ts",
+    "db:migrate": "bun databasemigration.ts",
+    "db:import-legacy": "bun src/scripts/importLegacyTokens.ts",
+    "staff:check": "bun src/scripts/staffCheck.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@hono/swagger-ui": "^0.6.2",
+    "@hono/zod-openapi": "^1.6.3",
+    "@sapphire/framework": "^5.5.1",
+    "@sapphire/plugin-subcommands": "^7.0.1",
+    "cron": "^4.1.3",
+    "discord.js": "^14.28.1",
+    "dotenv": "^18.0.10",
+    "file-type": "^22.3.0",
+    "hono": "^4.13.21",
+    "ipaddr.js": "^2.5.0",
+    "pg": "^8.23.1",
+    "rozod": "^6.11.0",
+    "sequelize": "^6.37.7",
+    "sharp": "^0.35.5",
+    "uuid": "^11.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.4",
+    "@types/pg": "^8.23.1",
+    "prettier": "^3.10.1",
+    "typescript": "^7.0.2"
+  }
+}

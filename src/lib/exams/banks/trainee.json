@@ -1,0 +1,659 @@
+{
+  "title": "C.I. Engineering & Logistics - Trainee Exam",
+  "totalQuestions": 50,
+  "optionsPerQuestion": 4,
+  "correctAnswersPerQuestion": 1,
+  "questions": [
+    {
+      "id": 1,
+      "category": "Department Policies",
+      "question": "What is the motto of Engineering & Logistics?",
+      "options": {
+        "A": "Built to Last, Made to Serve",
+        "B": "Steel Hearts, Work Never Ends",
+        "C": "Strong Hearts, Work Never Ends",
+        "D": "Steel Hearts, Work Never Stops"
+      },
+      "correctAnswer": "B",
+      "explanation": "The E&L overview card gives the motto as \"Steel Hearts, Work Never Ends\"."
+    },
+    {
+      "id": 2,
+      "category": "Department Policies",
+      "question": "In which Discord channel must all construction activities involving deployables be submitted?",
+      "options": {
+        "A": "#build-requests",
+        "B": "#token-logging",
+        "C": "#construction-logging",
+        "D": "#build-logging"
+      },
+      "correctAnswer": "D",
+      "explanation": "Rule 1.6: all construction activities must be submitted in #build-logging."
+    },
+    {
+      "id": 3,
+      "category": "Department Policies",
+      "question": "How many Build-Logs should you submit for one construction activity?",
+      "options": {
+        "A": "One per section of the build",
+        "B": "One per construction activity, not one per deployable",
+        "C": "One per engineer who placed at least 5 deployables",
+        "D": "One per day the construction takes"
+      },
+      "correctAnswer": "B",
+      "explanation": "Submit one build-log per construction activity, not one per deployable."
+    },
+    {
+      "id": 4,
+      "category": "Department Policies",
+      "question": "You are taken hostage by Survivors. Which of these are you ALLOWED to do?",
+      "options": {
+        "A": "Open doors",
+        "B": "Open containment gates if they threaten you",
+        "C": "Spawn a Cargo Truck if they need supplies",
+        "D": "Drive the vehicle you spawned for them"
+      },
+      "correctAnswer": "A",
+      "explanation": "Allowed: open doors, spawn vehicles, build deployables, relay radio transmissions, repair technical structures. Containment doors, driving, and Cargo Trucks are forbidden."
+    },
+    {
+      "id": 5,
+      "category": "Department Policies",
+      "question": "While held hostage, after how long may you choose to use your firearm in self-defence?",
+      "options": {
+        "A": "15 minutes",
+        "B": "10 minutes",
+        "C": "20 minutes",
+        "D": "30 minutes"
+      },
+      "correctAnswer": "C",
+      "explanation": "You may choose to use your firearm in self-defence after 20 minutes have passed."
+    },
+    {
+      "id": 6,
+      "category": "Department Policies",
+      "question": "If you were taken hostage within the past __ days, you must reset or deliberately kill yourself when taken hostage again.",
+      "options": {
+        "A": "5 days",
+        "B": "7 days",
+        "C": "10 days",
+        "D": "14 days"
+      },
+      "correctAnswer": "B",
+      "explanation": "The cooldown for being taken hostage is 7 days."
+    },
+    {
+      "id": 7,
+      "category": "Department Policies",
+      "question": "Where must every hostage situation be posted?",
+      "options": {
+        "A": "#hostage-incidents",
+        "B": "#hostage-logs",
+        "C": "#incident-reports",
+        "D": "#hostage-reports"
+      },
+      "correctAnswer": "A",
+      "explanation": "You need to post every hostage situation in the #hostage-incidents E&L Discord channel."
+    },
+    {
+      "id": 8,
+      "category": "Department Policies",
+      "question": "What is required before an E&L member may enter the Reserve (anywhere outside the exclusion zone)?",
+      "options": {
+        "A": "A Logistics Technician+ escort",
+        "B": "An Island Ranger or Specialist Logistics Technician+ escort",
+        "C": "A Ranger/Combat Engineer escort",
+        "D": "Approval from a Field Ranger+ over the radio"
+      },
+      "correctAnswer": "C",
+      "explanation": "Rule 4.1: E&L are not permitted to enter the Reserve without an Island Ranger or Combat Engineer escort."
+    },
+    {
+      "id": 9,
+      "category": "Department Policies",
+      "question": "What must you do with your vehicle when you are not actively using it?",
+      "options": {
+        "A": "Park it at the Logistics Depot",
+        "B": "Park it off the road so it doesn't block traffic",
+        "C": "Despawn it",
+        "D": "Lock it and leave it where you last used it"
+      },
+      "correctAnswer": "C",
+      "explanation": "Rule 5.2: while not actively using your vehicle, you must despawn it."
+    },
+    {
+      "id": 10,
+      "category": "Department Policies",
+      "question": "Which rank is the minimum for E&L members to use guns for self-defence?",
+      "options": {
+        "A": "Logistics Technician+",
+        "B": "Junior Logistics Technician+",
+        "C": "Specialist Logistics Technician+",
+        "D": "Senior Logistics Technician+"
+      },
+      "correctAnswer": "A",
+      "explanation": "Rule 3.5: guns may only be used by Logistics Technician+ for self defence."
+    },
+    {
+      "id": 11,
+      "category": "Department Policies",
+      "question": "What penalty applies to a Minor Infraction?",
+      "options": {
+        "A": "1 penalty and 60 tokens deducted",
+        "B": "2 penalties and 20 tokens deducted",
+        "C": "1 penalty and 10 tokens deducted",
+        "D": "1 penalty and 20 tokens deducted"
+      },
+      "correctAnswer": "D",
+      "explanation": "Minor = 1 penalty/20 tokens, Medium = 2 penalties/60 tokens, Major = 3 penalties/100 tokens."
+    },
+    {
+      "id": 12,
+      "category": "Department Policies",
+      "question": "How many penalties normally result in a disciplinary strike?",
+      "options": {
+        "A": "2",
+        "B": "4",
+        "C": "5",
+        "D": "3"
+      },
+      "correctAnswer": "D",
+      "explanation": "Normally, reaching 3 penalties results in a strike."
+    },
+    {
+      "id": 13,
+      "category": "Department Policies",
+      "question": "What happens to a Trainee who receives a 2nd strike?",
+      "options": {
+        "A": "7-day demotion, then penalties reset",
+        "B": "Removed from E&L but may reapply",
+        "C": "Removed from E&L without the option to rejoin",
+        "D": "3-day demotion, then penalties reset"
+      },
+      "correctAnswer": "B",
+      "explanation": "Trainees at the 2nd strike are removed but may reapply. At the 3rd strike they are removed without the option to rejoin."
+    },
+    {
+      "id": 14,
+      "category": "Department Policies",
+      "question": "Which of the following can lead to an E&L blacklist?",
+      "options": {
+        "A": "Reaching 3 penalties in one month",
+        "B": "Using the Cargo Truck for something other than restocking",
+        "C": "Submitting forged logs or fake evidence",
+        "D": "Forgetting to submit a Build-Log"
+      },
+      "correctAnswer": "C",
+      "explanation": "Blacklisting is reserved for serious misconduct such as forged logs and fake evidence."
+    },
+    {
+      "id": 15,
+      "category": "Department Policies",
+      "question": "Five C.I. staff members are travelling onto the Reserve together. What is the minimum number of Island Rangers required?",
+      "options": {
+        "A": "5, one per staff member",
+        "B": "1",
+        "C": "2, as more than 4 staff exceeds a single Ranger's escort limit",
+        "D": "3, one for every two staff members"
+      },
+      "correctAnswer": "B",
+      "explanation": "Rules 4.1.1/4.1.2: at least 1 Island Ranger is required for any entry into the Reserve, and multiple C.I. staff may travel together with just 1 IR."
+    },
+    {
+      "id": 16,
+      "category": "Department Policies",
+      "question": "What must E&L members wear before leaving the Exclusion Zone?",
+      "options": {
+        "A": "Their regular uniform with a helmet",
+        "B": "The Reserve uniform, changed into once outside the Exclusion Zone",
+        "C": "The appropriate Reserve uniform",
+        "D": "Technician Overalls with a helmet"
+      },
+      "correctAnswer": "C",
+      "explanation": "Rule 2.2: E&L members must wear the appropriate Reserve uniform before leaving the Exclusion Zone. Inside the Exclusion Zone the regular uniform is worn and helmets are optional (Rule 2.1)."
+    },
+    {
+      "id": 17,
+      "category": "Rank Structure",
+      "question": "How many days does a Trainee have to rank up to Junior Logistics Technician before being automatically removed?",
+      "options": {
+        "A": "14 days",
+        "B": "7 days",
+        "C": "10 days",
+        "D": "21 days"
+      },
+      "correctAnswer": "A",
+      "explanation": "Trainees have 14 days to rank up or are automatically removed."
+    },
+    {
+      "id": 18,
+      "category": "Rank Structure",
+      "question": "What is required to be promoted from Trainee to Junior Logistics Technician?",
+      "options": {
+        "A": "Earn 200 total tokens",
+        "B": "Pass a Technician Duty Orientation",
+        "C": "Pass the Trainee Exam",
+        "D": "Pass the Trainee Exam and attend one E&L event"
+      },
+      "correctAnswer": "C",
+      "explanation": "Junior Logistics Technician requirement: pass the Trainee Exam."
+    },
+    {
+      "id": 19,
+      "category": "Rank Restrictions",
+      "question": "What must a Trainee do before beginning any construction?",
+      "options": {
+        "A": "Ask a Junior Logistics Technician+ to supervise",
+        "B": "Get verbal approval from any Logistics Technician+ in-game",
+        "C": "Submit a Build-Log before starting",
+        "D": "Submit a build-request and receive approval"
+      },
+      "correctAnswer": "D",
+      "explanation": "Trainees must submit a build-request in the E&L Discord channel and receive approval before building."
+    },
+    {
+      "id": 20,
+      "category": "Rank Restrictions",
+      "question": "A Trainee may only leave the CB exclusion zone if accompanied by whom?",
+      "options": {
+        "A": "A Specialist Logistics Technician+",
+        "B": "A Logistics Technician+",
+        "C": "A Senior Logistics Technician+",
+        "D": "An Island Ranger"
+      },
+      "correctAnswer": "C",
+      "explanation": "Trainees must remain in the CB exclusion zone unless accompanied by a Senior Logistics Technician+."
+    },
+    {
+      "id": 21,
+      "category": "Rank Structure",
+      "question": "What are the requirements to become a Logistics Technician?",
+      "options": {
+        "A": "200 total tokens and passing a Technician Duty Orientation",
+        "B": "200 total tokens and passing the Trainee Exam",
+        "C": "100 total tokens and passing a Technician Duty Orientation",
+        "D": "200 total tokens and passing the Specialist Exam"
+      },
+      "correctAnswer": "A",
+      "explanation": "Logistics Technician: 200 total tokens and pass x1 Technician Duty Orientation."
+    },
+    {
+      "id": 22,
+      "category": "Rank Structure",
+      "question": "Who should be contacted FIRST for all department reports or queries?",
+      "options": {
+        "A": "Logistics Supervisor",
+        "B": "Logistics Coordinator",
+        "C": "Senior Logistics Technician",
+        "D": "Operations Manager"
+      },
+      "correctAnswer": "A",
+      "explanation": "Logistics Supervisors should be contacted first for all department reports or queries."
+    },
+    {
+      "id": 23,
+      "category": "Rank Structure",
+      "question": "What is the highest obtainable rank that is NOT classed as a supervisory position?",
+      "options": {
+        "A": "Specialist Logistics Technician",
+        "B": "Logistics Supervisor",
+        "C": "Senior Logistics Technician",
+        "D": "Logistics Coordinator"
+      },
+      "correctAnswer": "C",
+      "explanation": "Senior Logistics Technician is the highest non-supervisory rank (requires 1500 total tokens)."
+    },
+    {
+      "id": 24,
+      "category": "Rank Restrictions",
+      "question": "What may a Junior Logistics Technician do that a Trainee may not?",
+      "options": {
+        "A": "Build freely within the CB exclusion zone without needing to log it",
+        "B": "Build freely within the CB exclusion zone without a build-request",
+        "C": "Place Sentry Guns at high security areas",
+        "D": "Build on the Reserve without a build-request"
+      },
+      "correctAnswer": "B",
+      "explanation": "Juniors may build freely in the CB exclusion zone without a build-request (builds still must be logged)."
+    },
+    {
+      "id": 25,
+      "category": "Rank Restrictions",
+      "question": "Where may a Logistics Technician+ place Sentry Guns?",
+      "options": {
+        "A": "Anywhere on the Reserve, and at high security areas such as Docks and HSP",
+        "B": "Anywhere inside the Exclusion Zone",
+        "C": "Only at FOBs and Reserve Outposts",
+        "D": "Only at Outposts, FOBs and high security areas such as Docks, HSP, CI Base, RCP and the Geothermal Plant"
+      },
+      "correctAnswer": "D",
+      "explanation": "Sentry Guns are Logistics Technician+ only and may only be placed at Outposts, FOBs and high security areas such as Docks, HSP, CI Base, RCP and the Geothermal Plant."
+    },
+    {
+      "id": 26,
+      "category": "Token Economy",
+      "question": "How many CI staff must be on the server when an activity starts and finishes for it to qualify for tokens?",
+      "options": {
+        "A": "At least 2",
+        "B": "At least 3",
+        "C": "At least 4",
+        "D": "At least 5"
+      },
+      "correctAnswer": "B",
+      "explanation": "At least 3 CI staff must be present when an activity starts and completes."
+    },
+    {
+      "id": 27,
+      "category": "Token Economy",
+      "question": "What is the maximum number of E&L members who can earn tokens from a single restock?",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "4",
+        "D": "5"
+      },
+      "correctAnswer": "B",
+      "explanation": "Up to 3 E&L members can earn tokens from one restock, and everyone must actively help."
+    },
+    {
+      "id": 28,
+      "category": "Token Economy",
+      "question": "How many tokens does a Large Restock (100+ crates) give?",
+      "options": {
+        "A": "15",
+        "B": "20",
+        "C": "25",
+        "D": "30"
+      },
+      "correctAnswer": "D",
+      "explanation": "Large Restock = 30 tokens."
+    },
+    {
+      "id": 29,
+      "category": "Token Economy",
+      "question": "How many tokens does a Small Restock (30–99 crates) give?",
+      "options": {
+        "A": "5",
+        "B": "15",
+        "C": "20",
+        "D": "10"
+      },
+      "correctAnswer": "D",
+      "explanation": "Small Restock = 10 tokens."
+    },
+    {
+      "id": 30,
+      "category": "Token Economy",
+      "question": "How many tokens does a Reserve Maintenance Patrol (RMP) give?",
+      "options": {
+        "A": "10",
+        "B": "15",
+        "C": "20",
+        "D": "30"
+      },
+      "correctAnswer": "B",
+      "explanation": "RMP = 15 tokens."
+    },
+    {
+      "id": 31,
+      "category": "Token Economy",
+      "question": "How many tokens do you receive for every 1,500 resources you personally deposit into a Resource Receptacle?",
+      "options": {
+        "A": "3",
+        "B": "5",
+        "C": "10",
+        "D": "15"
+      },
+      "correctAnswer": "B",
+      "explanation": "You receive 5 tokens per 1,500 resources you personally deposit, up to 30 tokens per Resource Collection."
+    },
+    {
+      "id": 32,
+      "category": "Token Economy",
+      "question": "How many tokens are awarded for preventing a Geothermal overheat (with a clip as evidence)?",
+      "options": {
+        "A": "10",
+        "B": "50",
+        "C": "25",
+        "D": "30"
+      },
+      "correctAnswer": "B",
+      "explanation": "Preventing an overheat = 50 tokens; repairing fans below 75% health = 10 tokens."
+    },
+    {
+      "id": 33,
+      "category": "Token Economy",
+      "question": "How many tokens do you receive for attending an E&L event?",
+      "options": {
+        "A": "15",
+        "B": "20",
+        "C": "25",
+        "D": "30"
+      },
+      "correctAnswer": "D",
+      "explanation": "Attending an E&L event gives 30 tokens."
+    },
+    {
+      "id": 34,
+      "category": "Token Economy",
+      "question": "Under the Deployable Point System, what is the minimum number of points needed for a Small Build (the lowest reward tier)?",
+      "options": {
+        "A": "5",
+        "B": "1",
+        "C": "15",
+        "D": "10"
+      },
+      "correctAnswer": "D",
+      "explanation": "1 point = 1 deployable. A Small Build (10–40 points) is the lowest tier and gives 5 tokens; builds under 10 points do not qualify."
+    },
+    {
+      "id": 35,
+      "category": "Token Economy",
+      "question": "Engineer of the Month (EOTM) is awarded on which day?",
+      "options": {
+        "A": "The last day of each month",
+        "B": "The first Saturday of each month",
+        "C": "The 7th of each month",
+        "D": "The 1st of each month"
+      },
+      "correctAnswer": "D",
+      "explanation": "EOTM is awarded on the 1st of each month for the previous month's most duties."
+    },
+    {
+      "id": 36,
+      "category": "Token Economy",
+      "question": "How many tokens does a Large Build (61–80 points) earn in a Build-Log?",
+      "options": {
+        "A": "10 tokens",
+        "B": "15 tokens",
+        "C": "20 tokens",
+        "D": "25 tokens"
+      },
+      "correctAnswer": "B",
+      "explanation": "Small (10–40) = 5; Medium (41–60) = 10; Large (61–80) = 15; Major (81–100) = 20; Exceptional (101+) = 25."
+    },
+    {
+      "id": 37,
+      "category": "Token Economy",
+      "question": "What is the consequence of submitting a forged token log or deliberately false information?",
+      "options": {
+        "A": "Removal from E&L with the option to reapply",
+        "B": "A disciplinary strike",
+        "C": "A Major Infraction (3 penalties and 100 tokens deducted)",
+        "D": "A permanent E&L blacklist"
+      },
+      "correctAnswer": "D",
+      "explanation": "Forged logs or false information result in a permanent E&L blacklist."
+    },
+    {
+      "id": 38,
+      "category": "Deployables",
+      "question": "What is the maximum number of Fuel Tank deployables that may be placed in a single location?",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "4",
+        "D": "6"
+      },
+      "correctAnswer": "C",
+      "explanation": "A maximum of 4 Fuel Tank deployables may be placed in a single location (e.g. only 4 at RCP-A, only 4 at HSP)."
+    },
+    {
+      "id": 39,
+      "category": "Build-Logging",
+      "question": "How do you select the area for the Map Overview screenshot in a Build-Log?",
+      "options": {
+        "A": "Hold Shift + LMB on the in-game map",
+        "B": "Hold Ctrl + LMB on the in-game map",
+        "C": "Hold Shift + RMB on the in-game map",
+        "D": "Hold Alt + LMB on the in-game map"
+      },
+      "correctAnswer": "A",
+      "explanation": "Open the in-game map and hold Shift + LMB to select the area covering your entire build."
+    },
+    {
+      "id": 40,
+      "category": "Electricity",
+      "question": "How do you open the wiring UI to connect a deployable to a generator?",
+      "options": {
+        "A": "Equip the Wrench, press C, then press B",
+        "B": "Equip the Engineer Tablet, press B, then press C",
+        "C": "Equip the Wrench, press B, then press C",
+        "D": "Equip the Wrench and press V"
+      },
+      "correctAnswer": "C",
+      "explanation": "With the Wrench equipped, press B, then C to open the wiring UI."
+    },
+    {
+      "id": 41,
+      "category": "Deployables",
+      "question": "You are building a canopy next to a Vehicle Garage. What must you make sure of?",
+      "options": {
+        "A": "That the canopy covers the garage entrance to shelter the vehicles",
+        "B": "That vehicles can still easily be stored in and retrieved from the garage",
+        "C": "That every vehicle is taken out of the garage before you build",
+        "D": "Nothing, nearby builds don't affect a Vehicle Garage"
+      },
+      "correctAnswer": "B",
+      "explanation": "Vehicle Garages: when building around a Vehicle Garage, make sure vehicles can easily be stored and retrieved (e.g. a canopy must not block Trucks from spawning)."
+    },
+    {
+      "id": 42,
+      "category": "Equipment",
+      "question": "How many charges does the Flare Gun have?",
+      "options": {
+        "A": "Two",
+        "B": "Three, one for each mode",
+        "C": "Five",
+        "D": "One"
+      },
+      "correctAnswer": "D",
+      "explanation": "The Flare Gun has only one charge. Modes (press V): Marker, SOS, Pickup."
+    },
+    {
+      "id": 43,
+      "category": "Equipment",
+      "question": "What is the rank restriction for the Chainsaw?",
+      "options": {
+        "A": "Junior Logistics Technician+",
+        "B": "Logistics Technician+",
+        "C": "Specialist Logistics Technician+",
+        "D": "Senior Logistics Technician+"
+      },
+      "correctAnswer": "C",
+      "explanation": "The Chainsaw is restricted to Specialist Logistics Technician+; the Modern Axe is Trainee+."
+    },
+    {
+      "id": 44,
+      "category": "Equipment",
+      "question": "Which key turns on night vision on the Binoculars?",
+      "options": {
+        "A": "V",
+        "B": "B",
+        "C": "N",
+        "D": "F"
+      },
+      "correctAnswer": "C",
+      "explanation": "Press N to turn on night vision."
+    },
+    {
+      "id": 45,
+      "disabled": true,
+      "category": "Equipment",
+      "question": "How many Geothermic Suits are in one Geothermal Suit Pack?",
+      "options": {
+        "A": "Three",
+        "B": "Four",
+        "C": "Five",
+        "D": "Six"
+      },
+      "correctAnswer": "C",
+      "explanation": "A Geothermal Suit Pack is a sealed crate of five suits (hold E to take one)."
+    },
+    {
+      "id": 46,
+      "category": "Vehicles",
+      "question": "How many seats does the Response Unit have?",
+      "options": {
+        "A": "4",
+        "B": "8",
+        "C": "6",
+        "D": "10"
+      },
+      "correctAnswer": "B",
+      "explanation": "Response Unit: Specialist Logistics Technician+, 8 seats, hold Q to turn on beacons."
+    },
+    {
+      "id": 47,
+      "category": "Vehicles",
+      "question": "What is the Cargo Truck permitted to be used for?",
+      "options": {
+        "A": "Restocking, and transporting personnel when no other vehicle is available",
+        "B": "Restocking and Reserve Maintenance Patrols",
+        "C": "Restocking and carrying deployables to builds",
+        "D": "Restocking only"
+      },
+      "correctAnswer": "D",
+      "explanation": "Rule 5.3: the Cargo Truck is only permitted to be used for restocking, and no other purpose."
+    },
+    {
+      "id": 48,
+      "category": "Reserve Duties",
+      "question": "During a Reserve Maintenance Patrol, how many different biomes must be visited at minimum?",
+      "options": {
+        "A": "3",
+        "B": "2",
+        "C": "4",
+        "D": "5"
+      },
+      "correctAnswer": "A",
+      "explanation": "RMPs involve travelling onto the Reserve and visiting at least 3 biomes, establishing and checking structures within them."
+    },
+    {
+      "id": 49,
+      "category": "Locations",
+      "question": "Where is the main E&L spawn point (Logistics Depot) located?",
+      "options": {
+        "A": "Underground between Dockyard and Mountain Base",
+        "B": "Underground beneath the Docks",
+        "C": "Underground between Dockyard and HSP",
+        "D": "Above ground between Dockyard and Mountain Base"
+      },
+      "correctAnswer": "A",
+      "explanation": "The Logistics Depot is underground between Dockyard and Mountain Base."
+    },
+    {
+      "id": 50,
+      "category": "Radio Towers",
+      "question": "What happens to radio communications when a Radio Tower is destroyed?",
+      "options": {
+        "A": "Messages become scrambled until the storm passes",
+        "B": "Only Reserve radio messages stop working until it is repaired",
+        "C": "Messages are delayed until it is repaired",
+        "D": "Messages become scrambled and unreadable until it is repaired"
+      },
+      "correctAnswer": "D",
+      "explanation": "When a tower is destroyed, all radio messages become scrambled until the tower is repaired."
+    }
+  ]
+}

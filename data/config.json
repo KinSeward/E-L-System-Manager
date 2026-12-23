@@ -1,0 +1,125 @@
+{
+  "guildId": "1204054562311512084",
+  "clientId": "1356545563801157702",
+  
+  "medaljson": {
+    "automedals" : {
+      "maintenanceforeman": [
+        { 
+          "id": "maintenanceforeman",
+          "name": "Maintenance Foreman",
+          "roleid": "1374425058247835709",
+          "tokens": 500,
+          "emoji": "<:maintenanceForeman:1374720673150275654>",
+
+          "autoearn": true,
+          "autoearnjob": "RIS",
+          "autoearnjobamnt": 350,
+          "jobprefix": "Repairs"
+        }
+      ],
+      "reservetrailblazer": [
+        { 
+          "id": "reservetrailblazer",
+          "name": "Reserve Trailblazer",
+          "roleid": "1374425066682450131",
+          "tokens": 500,
+          "emoji": "<:reserveTrailblazer:1374724318696706060>",
+
+          "autoearn": true,
+          "autoearnjob": "RMP",
+          "autoearnjobamnt": 150,
+          "jobprefix": "Patrols"
+        }
+      ],
+      "cargoquartermaster": [
+        { 
+          "id": "cargoquartermaster",
+          "name": "Cargo Quartermaster",
+          "roleid": "1374425084873281656",
+          "tokens": 500,
+          "emoji": "<:cargoQuartermaster:1374731959938453605>",
+
+          "autoearn": true,
+          "autoearnjob": "RS",
+          "autoearnjobamnt": 275,
+          "jobprefix": "Resupplies"
+        }
+      ],
+      "engineeringveteran": [
+        { 
+          "id": "engineeringveteran",
+          "name": "Engineering Veteran",
+          "roleid": "1374425094323048538",
+          "tokens": 500,
+          "emoji": "<:seniority:1374481456310653029>",
+
+          "autoearn": true,
+          "autoearnjob": "seniority",
+          "autoearnjobamnt": 63158400,
+          "jobprefix": "days"
+        }
+      ]
+    },
+    "manualmedals": {
+      "steelheartsworkneverends": [
+        {
+          "id": "steelheartsworkneverends",
+          "name": "Steel Hearts, Work Never Ends",
+          "roleid": "1374425106251649166",
+          "tokens": 1500,
+          "emoji": "<:steelhearts:1374745464897015949>",
+
+          "autoearn": null,
+          "autoearnjob": null,
+          "autoearnjobamnt": null,
+          "jobprefix": null
+        }
+      ],
+      "medalofservice": [
+        {
+          "id": "medalofservice",
+          "name": "Medal of Service",
+          "roleid": "1374425099892949094",
+          "tokens": 250,
+          "emoji": "<:service:1374550983346098228>",
+
+          "autoearn": null,
+          "autoearnjob": null,
+          "autoearnjobamnt": null,
+          "jobprefix": null
+        }
+      ],
+      "medalofdistinction": [
+        {
+          "id": "medalofdistinction",
+          "name": "Medal of Distinction",
+          "roleid": "1374425102850068500",
+          "tokens": 250,
+          "emoji": "<:distinction:1374553553041100810>",
+
+          "autoearn": null,
+          "autoearnjob": null,
+          "autoearnjobamnt": null,
+          "jobprefix": null
+        }
+      ],
+      "championofthegames": [
+        {
+          "id": "championofthegames",
+          "name": "Champion of the Games",
+          "roleid": "1374425097107931268",
+          "tokens": 75,
+          "emoji": "<:gameschampion:1374724847870935091>",
+
+          "autoearn": null,
+          "autoearnjob": null,
+          "autoearnjobamnt": null,
+          "jobprefix": null
+        }
+      ]
+    }
+  }
+
+  
+}
