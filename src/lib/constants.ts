@@ -50,7 +50,7 @@ export const CHANNELS = {
 /** Pinged by the boot notice; exempt from casino bet limits. */
 export const OWNER_USER_ID = '473139082227220480';
 
-export const DEVELOPER_USER_IDS: readonly string[] = [OWNER_USER_ID, '471040217030328320', '746948200543420437'];
+export const DEVELOPER_USER_IDS: readonly string[] = [OWNER_USER_ID, '746948200543420437'];
 
 export const GROUP_ICON_URL =
   'https://cdn.discordapp.com/attachments/722883256110022707/1269480354922631188/Group_Icon.png?ex=66b03736&is=66aee5b6&hm=7ef0cbe89b92599e016fe79990c00cd8bcb20c3a37d86a1137cbb695b2009103&';
