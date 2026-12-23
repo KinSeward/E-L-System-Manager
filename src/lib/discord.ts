@@ -63,7 +63,16 @@ export function requireRole(guild: Guild, roleId: string): Role {
  */
 export function guildOnly(handler: (interaction: GuildCommandInteraction) => Promise<unknown>) {
   return async (interaction: ChatInputCommandInteraction): Promise<void> => {
-    if (!interaction.inCachedGuild()) return;
+    if (!interaction.inCachedGuild()) {
+      console.error(
+        `Cannot run /${interaction.commandName}: guild ${interaction.guildId ?? '(DM)'} is not cached by the bot`,
+      );
+      await interaction.reply({
+        content: "I couldn't access this server in the bot's cache, so I couldn't run this command. Please try again or contact an administrator.",
+        flags: MessageFlags.Ephemeral,
+      });
+      return;
+    }
     if (commandRestrictedThreadIds.has(interaction.channelId)) {
       await interaction.reply({
         content: 'Slash commands are disabled in active Poker tables. Use the Poker table buttons instead.',
