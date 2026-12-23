@@ -1,0 +1,278 @@
+html_content = """<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verification Status — E&amp;L | System Manager</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --code-bg: #f1f5f9;
+      --notice-bg: #eff6ff;
+      --notice-border: #bfdbfe;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --success-text: #166534;
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+      --error-text: #991b1b;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #111827;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #1e293b;
+        --accent: #60a5fa;
+        --accent-hover: #93c5fd;
+        --code-bg: #1e293b;
+        --notice-bg: #172554;
+        --notice-border: #1e3a8a;
+        --success-bg: #052e16;
+        --success-border: #166534;
+        --success-text: #86efac;
+        --error-bg: #450a0a;
+        --error-border: #991b1b;
+        --error-text: #fca5a5;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 620px;
+      margin: 2rem auto 0;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.5rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      background-color: var(--notice-bg);
+      border: 1px solid var(--notice-border);
+      color: var(--accent);
+    }
+
+    .badge.success {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .badge.error {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    h1 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .user-box {
+      display: none;
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    .user-box div {
+      margin-bottom: 0.35rem;
+    }
+
+    .user-box div:last-child {
+      margin-bottom: 0;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background-color: var(--code-bg);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      color: var(--text);
+    }
+
+    .actions {
+      margin-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    footer {
+      margin-top: 2.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 1.75rem 1.25rem;
+      }
+
+      h1 {
+        font-size: 1.45rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div id="badge" class="badge">E&amp;L | System Manager</div>
+    <h1 id="title">Verification Status</h1>
+    <p id="message">Checking your Roblox authorization status...</p>
+
+    <div id="user-box" class="user-box">
+      <div><strong>Roblox Username:</strong> <span id="username-val"></span></div>
+      <div><strong>Roblox User ID:</strong> <span id="id-val"></span></div>
+    </div>
+
+    <p id="sub-message"></p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="https://discord.gg/engineeringlogistics" target="_blank" rel="noopener noreferrer">Open Discord Server</a>
+      <a class="btn btn-secondary" href="./index.html">Back to Home</a>
+    </div>
+
+    <footer>
+      &copy; 2026 E&amp;L | System Manager. Independent of Roblox Corporation and Discord Inc.
+    </footer>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const status = params.get('status');
+    const username = params.get('username');
+    const robloxId = params.get('id');
+
+    const badge = document.getElementById('badge');
+    const title = document.getElementById('title');
+    const message = document.getElementById('message');
+    const subMessage = document.getElementById('sub-message');
+    const userBox = document.getElementById('user-box');
+
+    if (username || robloxId) {
+      document.getElementById('username-val').textContent = username || 'Unknown';
+      document.getElementById('id-val').textContent = robloxId || 'Unknown';
+      userBox.style.display = 'block';
+    }
+
+    if (status === 'linked') {
+      badge.textContent = 'Verified';
+      badge.classList.add('success');
+      title.textContent = 'Account Linked Successfully';
+      message.textContent = 'Your Roblox account is now linked to your Discord account in E&L | System Manager.';
+      subMessage.textContent = 'You can safely close this tab and return to Discord.';
+    } else if (status === 'preview') {
+      badge.textContent = 'Signed In';
+      badge.classList.add('success');
+      title.textContent = 'Roblox Sign-In Confirmed';
+      message.textContent = 'Your Roblox OAuth authorization succeeded.';
+      subMessage.innerHTML = 'No data was stored from this web preview. To link your Roblox account to Discord, run <code>/verify</code> in the E&amp;L Discord server.';
+    } else if (status === 'cancelled') {
+      badge.textContent = 'Cancelled';
+      badge.classList.add('error');
+      title.textContent = 'Authorization Cancelled';
+      message.textContent = 'You cancelled the Roblox sign-in request. No account data was accessed or stored.';
+      subMessage.textContent = 'You can close this tab or try again whenever you are ready.';
+    } else if (status === 'expired') {
+      badge.textContent = 'Expired';
+      badge.classList.add('error');
+      title.textContent = 'Verification Link Expired';
+      message.textContent = 'This verification session is invalid or has expired.';
+      subMessage.innerHTML = 'Please run <code>/verify</code> in Discord to generate a fresh link.';
+    } else if (status === 'error') {
+      badge.textContent = 'Error';
+      badge.classList.add('error');
+      title.textContent = 'Verification Failed';
+      message.textContent = 'Something went wrong while communicating with Roblox.';
+      subMessage.textContent = 'Please try again, or reach out in our Discord support server if the issue continues.';
+    } else {
+      title.textContent = 'E&L | System Manager';
+      message.textContent = 'Start verification from the home page or by running /verify in Discord.';
+      subMessage.textContent = '';
+    }
+  </script>
+</body>
+</html>
+"""
+
+with open("success.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("Generated success.html successfully.")
