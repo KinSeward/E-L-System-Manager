@@ -236,14 +236,14 @@
       badge.textContent = 'Verified';
       badge.classList.add('success');
       title.textContent = 'Account Linked Successfully';
-      message.textContent = 'Your Roblox account is now linked to your Discord account in E&L | System Manager.';
-      subMessage.textContent = 'You can safely close this tab and return to Discord.';
+      message.textContent = 'Roblox authorization is complete. Return to Discord while your verification finishes.';
+      subMessage.textContent = 'You can safely close this tab.';
     } else if (status === 'preview') {
       badge.textContent = 'Signed In';
       badge.classList.add('success');
       title.textContent = 'Roblox Sign-In Confirmed';
       message.textContent = 'Your Roblox OAuth authorization succeeded.';
-      subMessage.innerHTML = 'Your Roblox identity has been successfully confirmed. To ensure your account is linked to Discord — please run /verify in the E&L Discord server to complete linking.';
+      subMessage.innerHTML = 'Your Roblox identity has been confirmed. To link your account to Discord, run <code>/logging verify</code> in the E&L Discord server.';
     } else if (status === 'cancelled') {
       badge.textContent = 'Cancelled';
       badge.classList.add('error');
@@ -255,7 +255,7 @@
       badge.classList.add('error');
       title.textContent = 'Verification Link Expired';
       message.textContent = 'This verification session is invalid or has expired.';
-      subMessage.innerHTML = 'Please run <code>/verify</code> in Discord to generate a fresh link.';
+      subMessage.innerHTML = 'Please run <code>/logging verify</code> in Discord to generate a fresh link.';
     } else if (status === 'error') {
       badge.textContent = 'Error';
       badge.classList.add('error');
@@ -264,7 +264,7 @@
       subMessage.textContent = 'Please try again, or reach out in our Discord support server if the issue continues.';
     } else {
       title.textContent = 'E&L | System Manager';
-      message.textContent = 'Start verification from the home page or by running /verify in Discord.';
+      message.textContent = 'Start verification from the home page or by running /logging verify in Discord.';
       subMessage.textContent = '';
     }
   </script>

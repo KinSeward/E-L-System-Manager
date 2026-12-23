@@ -1,18 +1,15 @@
-import { createHash } from 'node:crypto';
 import { describe, expect, test } from 'bun:test';
-import { createRobloxOAuthAttempt, exchangeRobloxAuthorizationCode, type RobloxOAuthConfig } from './robloxOAuth';
+import { createRobloxOAuthAttempt, getRobloxOAuthConfig, ROBLOX_OAUTH_REDIRECT_URI_DEFAULT, type RobloxOAuthConfig } from './robloxOAuth';
 
 const config: RobloxOAuthConfig = {
   clientId: 'test-client',
-  clientSecret: 'test-secret',
-  redirectUri: 'https://example.com/oauth/roblox/callback',
+  redirectUri: 'https://eomupoxepblzxpuydips.supabase.co/functions/v1/roblox-callback',
 };
 
 describe('createRobloxOAuthAttempt', () => {
-  test('creates an authorization URL with a state and S256 PKCE challenge', () => {
+  test('creates an authorization URL for the Supabase callback with state and no PKCE challenge', () => {
     const attempt = createRobloxOAuthAttempt(config);
     const url = new URL(attempt.url);
-    const expectedChallenge = createHash('sha256').update(attempt.codeVerifier).digest('base64url');
 
     expect(url.origin + url.pathname).toBe('https://apis.roblox.com/oauth/v1/authorize');
     expect(url.searchParams.get('client_id')).toBe(config.clientId);
@@ -20,65 +17,32 @@ describe('createRobloxOAuthAttempt', () => {
     expect(url.searchParams.get('scope')).toBe('openid profile');
     expect(url.searchParams.get('response_type')).toBe('code');
     expect(url.searchParams.get('state')).toBe(attempt.state);
-    expect(url.searchParams.get('code_challenge_method')).toBe('S256');
-    expect(url.searchParams.get('code_challenge')).toBe(expectedChallenge);
-    expect(attempt.url).not.toContain(attempt.codeVerifier);
+    expect(url.searchParams.has('code_challenge_method')).toBe(false);
+    expect(url.searchParams.has('code_challenge')).toBe(false);
   });
 });
 
-describe('exchangeRobloxAuthorizationCode', () => {
-  test('uses the authorization code and PKCE verifier to retrieve the verified Roblox identity', async () => {
-    const originalFetch = globalThis.fetch;
-    const requests: RequestInit[] = [];
-    const responses = [
-      Response.json({ access_token: 'short-lived-token', token_type: 'Bearer' }),
-      Response.json({ sub: '123456', preferred_username: 'Engineer' }),
-    ];
-    globalThis.fetch = Object.assign(
-      async (_input: string | URL | Request, init?: RequestInit) => {
-        requests.push(init ?? {});
-        const response = responses.shift();
-        if (!response) throw new Error('Unexpected request');
-        return response;
-      },
-      { preconnect: originalFetch.preconnect },
-    );
+describe('getRobloxOAuthConfig', () => {
+  test('uses the Supabase callback by default and does not require the client secret in the bot', () => {
+    const previousClientId = process.env.ROBLOX_OAUTH_CLIENT_ID;
+    const previousRedirectUri = process.env.ROBLOX_OAUTH_REDIRECT_URI;
+    const previousClientSecret = process.env.ROBLOX_OAUTH_CLIENT_SECRET;
+    process.env.ROBLOX_OAUTH_CLIENT_ID = 'test-client';
+    delete process.env.ROBLOX_OAUTH_REDIRECT_URI;
+    delete process.env.ROBLOX_OAUTH_CLIENT_SECRET;
 
     try {
-      const account = await exchangeRobloxAuthorizationCode(config, 'one-time-code', 'pkce-verifier');
-      const tokenForm = new URLSearchParams(String(requests[0].body));
-
-      expect(account).toEqual({ robloxId: '123456', username: 'Engineer' });
-      expect(tokenForm.get('code')).toBe('one-time-code');
-      expect(tokenForm.get('code_verifier')).toBe('pkce-verifier');
-      expect(tokenForm.get('client_secret')).toBe(config.clientSecret);
-      expect(requests[1].headers).toEqual({ Authorization: 'Bearer short-lived-token' });
+      expect(getRobloxOAuthConfig()).toEqual({
+        clientId: 'test-client',
+        redirectUri: ROBLOX_OAUTH_REDIRECT_URI_DEFAULT,
+      });
     } finally {
-      globalThis.fetch = originalFetch;
-    }
-  });
-
-  test('rejects a userinfo response without a numeric Roblox subject', async () => {
-    const originalFetch = globalThis.fetch;
-    const responses = [
-      Response.json({ access_token: 'short-lived-token' }),
-      Response.json({ sub: 'not-a-roblox-id', preferred_username: 'Engineer' }),
-    ];
-    globalThis.fetch = Object.assign(
-      async () => {
-        const response = responses.shift();
-        if (!response) throw new Error('Unexpected request');
-        return response;
-      },
-      { preconnect: originalFetch.preconnect },
-    );
-
-    try {
-      await expect(exchangeRobloxAuthorizationCode(config, 'one-time-code', 'pkce-verifier')).rejects.toThrow(
-        'Roblox user information endpoint returned an invalid account',
-      );
-    } finally {
-      globalThis.fetch = originalFetch;
+      if (previousClientId === undefined) delete process.env.ROBLOX_OAUTH_CLIENT_ID;
+      else process.env.ROBLOX_OAUTH_CLIENT_ID = previousClientId;
+      if (previousRedirectUri === undefined) delete process.env.ROBLOX_OAUTH_REDIRECT_URI;
+      else process.env.ROBLOX_OAUTH_REDIRECT_URI = previousRedirectUri;
+      if (previousClientSecret === undefined) delete process.env.ROBLOX_OAUTH_CLIENT_SECRET;
+      else process.env.ROBLOX_OAUTH_CLIENT_SECRET = previousClientSecret;
     }
   });
 });

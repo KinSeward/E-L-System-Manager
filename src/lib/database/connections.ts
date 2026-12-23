@@ -39,6 +39,26 @@ export async function addStaffDepartmentColumn(): Promise<void> {
  */
 export async function initDatabase(): Promise<void> {
   await sequelize.sync();
+  await sequelize.query(`
+    CREATE TABLE IF NOT EXISTS pending_verifications (
+      state TEXT PRIMARY KEY,
+      discord_id TEXT NOT NULL,
+      expires_at TIMESTAMPTZ
+    )
+  `);
+  await sequelize.query('ALTER TABLE pending_verifications ADD COLUMN IF NOT EXISTS expires_at TIMESTAMPTZ');
+  await sequelize.query(`
+    CREATE TABLE IF NOT EXISTS verified_users (
+      discord_id TEXT PRIMARY KEY,
+      roblox_id TEXT NOT NULL,
+      roblox_username TEXT NOT NULL,
+      oauth_state TEXT
+    )
+  `);
+  await sequelize.query('ALTER TABLE verified_users ADD COLUMN IF NOT EXISTS oauth_state TEXT');
+  await sequelize.query('ALTER TABLE pending_verifications ENABLE ROW LEVEL SECURITY');
+  await sequelize.query('ALTER TABLE verified_users ENABLE ROW LEVEL SECURITY');
+  await sequelize.query("NOTIFY pgrst, 'reload schema'");
   // sync() never alters existing tables, so the one-account-per-Roblox-ID rule is added here. NULLs (unverified
   // members) do not conflict. If this fails, duplicate robloxId rows already exist and must be cleaned up by hand.
   await sequelize

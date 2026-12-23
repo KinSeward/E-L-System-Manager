@@ -1,9 +1,7 @@
-// Small web server for the legal pages, the public token API (src/lib/api) and the Roblox OAuth callback. The legal
-// pages and the API are reached through the Cloudflare Tunnel (LEGAL_HOST / API_HOST pointing at this port).
-import { completeRobloxVerification } from '../../features/logging/applyLink';
+// Small web server for the legal pages and the public token API.
 import { apiApp } from '../api/app';
 import { API_DOCS_URL, isApiHost } from '../api/limits';
-import { getRobloxOAuthConfig, ROBLOX_OAUTH_CALLBACK_PATH } from '../robloxOAuth';
+import { getRobloxOAuthConfig } from '../robloxOAuth';
 
 const DISCORD_INVITE = 'https://discord.gg/altezpi';
 const POLICY_UPDATED = '13 November 2026';
@@ -116,31 +114,12 @@ const TERMS_HTML = `<!doctype html>
 
 const LEGAL_HOST = (process.env.LEGAL_HOST ?? 'el.callistoinnovations.com').toLowerCase();
 
-function verificationPage(message: string, status: number): Response {
-  const escaped = message.replace(/[&<>"']/g, (character) => {
-    const entities: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-    return entities[character];
-  });
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Roblox verification</title></head><body><main><h1>Roblox verification</h1><p>${escaped.replace(/\*\*/g, '')}</p></main></body></html>`;
-  return new Response(html, {
-    status,
-    headers: {
-      'Content-Type': 'text/html; charset=utf-8',
-      'Cache-Control': 'no-store',
-      'Referrer-Policy': 'no-referrer',
-      'X-Content-Type-Options': 'nosniff',
-    },
-  });
-}
-
-/**
- * Starts the web server: the token API (/api on API_HOST), Roblox OAuth callback and the legal pages.
- */
+/** Starts the web server for the token API and legal pages. */
 export function startWebServer(): void {
   const oauthConfigured = getRobloxOAuthConfig() !== null;
   if (!oauthConfigured) {
     console.log(
-      'Roblox OAuth is not configured (set ROBLOX_OAUTH_CLIENT_ID and ROBLOX_OAUTH_CLIENT_SECRET): /logging verify is unavailable.',
+      'Roblox OAuth is not configured (set ROBLOX_OAUTH_CLIENT_ID): /logging verify is unavailable.',
     );
   }
   const port = Number(process.env.PORT) || 3000;
@@ -151,15 +130,6 @@ export function startWebServer(): void {
       const host = (request.headers.get('host') ?? url.hostname).split(':')[0].toLowerCase();
       // The token API lives at API_HOST/api (el.callistoinnovations.com/api by default), next to the legal pages.
       if (isApiHost(host) && (url.pathname === '/api' || url.pathname.startsWith('/api/'))) return apiApp.fetch(request);
-      if (url.pathname === ROBLOX_OAUTH_CALLBACK_PATH) {
-        if (request.method !== 'GET') return new Response('Method not allowed', { status: 405 });
-        const result = await completeRobloxVerification(
-          url.searchParams.get('state'),
-          url.searchParams.get('code'),
-          url.searchParams.get('error'),
-        );
-        return verificationPage(result.message.replace(/\*\*/g, ''), result.status);
-      }
       if (request.method !== 'GET') return new Response('Method not allowed', { status: 405 });
       // Basic liveness endpoint.
       if (url.pathname === '/health') return new Response('ok');

@@ -7,11 +7,13 @@ import { UserData } from '../../lib/database/models';
 import type { GuildRepliableInteraction } from '../../lib/discord';
 import { recordEvent } from '../../lib/events';
 import { claimLegacyTokens } from '../../lib/legacyTokens';
-import { exchangeRobloxAuthorizationCode, getRobloxOAuthConfig, type RobloxAccount } from '../../lib/robloxOAuth';
+import type { RobloxAccount } from '../../lib/robloxOAuth';
 import { clearUnverifiedRole } from '../../lib/verifyDrive';
 import { syncMemberRoles, syncResultContainer } from '../user/update';
 
 export const verificationLifetimeMs = 10 * 60 * 1000;
+
+const verificationPollIntervalMs = 2500;
 
 export function statusContainer(text: string) {
   return new ContainerBuilder().setAccentColor(0xa77a2a).addTextDisplayComponents(new TextDisplayBuilder().setContent(text));
@@ -24,30 +26,30 @@ export function editStatus(interaction: GuildRepliableInteraction, container: Co
 }
 
 interface PendingVerification {
+  state: string;
   discordId: string;
   guildId: string;
-  codeVerifier: string;
+  expiresAt: Date;
   hadExistingLink: boolean;
   interaction: GuildRepliableInteraction;
-  timer: ReturnType<typeof setTimeout>;
 }
 
 const pending = new Map<string, PendingVerification>();
 const pendingByUser = new Map<string, string>();
 
-export function trackPendingVerification(
+export async function trackPendingVerification(
   state: string,
-  codeVerifier: string,
   interaction: GuildRepliableInteraction,
   expiresAt: Date,
   hadExistingLink: boolean,
 ) {
-  const previousState = pendingByUser.get(interaction.user.id);
+  const discordId = interaction.user.id;
+  const previousState = pendingByUser.get(discordId);
   if (previousState) {
     const previous = pending.get(previousState);
     if (previous) {
-      clearTimeout(previous.timer);
       pending.delete(previousState);
+      pendingByUser.delete(discordId);
       const message = previous.hadExistingLink
         ? `A newer verification link was started. Your current Roblox link is unchanged; use the new link to continue.`
         : `A newer verification link was started. Use that link to continue.`;
@@ -55,87 +57,106 @@ export function trackPendingVerification(
     }
   }
 
+  await sequelize.query('DELETE FROM pending_verifications WHERE discord_id = :discordId', {
+    replacements: { discordId },
+  });
+  await sequelize.query(
+    'INSERT INTO pending_verifications (state, discord_id, expires_at) VALUES (:state, :discordId, :expiresAt)',
+    {
+      replacements: { state, discordId, expiresAt },
+    },
+  );
+
   const entry: PendingVerification = {
-    discordId: interaction.user.id,
+    state,
+    discordId,
     guildId: interaction.guildId ?? GUILD_ID,
-    codeVerifier,
+    expiresAt,
     hadExistingLink,
     interaction,
-    timer: setTimeout(
-      () => {
-        if (pending.get(state) !== entry) return;
-        pending.delete(state);
-        if (pendingByUser.get(entry.discordId) === state) pendingByUser.delete(entry.discordId);
+  };
+  pending.set(state, entry);
+  pendingByUser.set(discordId, state);
+  void pollVerification(entry);
+}
+
+async function pollVerification(entry: PendingVerification) {
+  let lastErrorAt = 0;
+  while (pending.get(entry.state) === entry) {
+    try {
+      const [statusRows] = (await sequelize.query(
+        `SELECT EXISTS (
+                  SELECT 1 FROM pending_verifications
+                   WHERE state = :state AND discord_id = :discordId
+                ) AS "isPending",
+                (SELECT roblox_id FROM verified_users
+                  WHERE discord_id = :discordId AND oauth_state = :state
+                  LIMIT 1) AS "robloxId",
+                (SELECT roblox_username FROM verified_users
+                  WHERE discord_id = :discordId AND oauth_state = :state
+                  LIMIT 1) AS username`,
+        { replacements: { discordId: entry.discordId, state: entry.state } },
+      )) as [{ isPending: boolean; robloxId: string | null; username: string | null }[], unknown];
+
+      if (pending.get(entry.state) !== entry) return;
+      const status = statusRows[0];
+      if (status?.robloxId && status.username) {
+        const account = { robloxId: status.robloxId, username: status.username };
+        if (!/^\d+$/.test(account.robloxId) || !account.username) {
+          console.error(`Supabase returned an invalid verified account for Discord user ${entry.discordId}`);
+          await editStatus(entry.interaction, statusContainer(`The verification callback returned invalid account data. Please try again.`));
+          removePending(entry);
+          return;
+        }
+        await completeVerifiedAccount(entry, account);
+        removePending(entry);
+        return;
+      }
+
+      if (Date.now() >= entry.expiresAt.getTime()) {
+        await deletePendingState(entry.state).catch((error) =>
+          console.error(`Failed to remove expired Roblox verification state for ${entry.discordId}`, error),
+        );
         const message = entry.hadExistingLink
           ? `This relink expired. Your current Roblox link is unchanged. Press **Relink** to try again.`
           : `This link expired. Press **Verify** to get a new one.`;
-        void editStatus(interaction, statusContainer(message));
-      },
-      Math.max(0, expiresAt.getTime() - Date.now()),
-    ),
-  };
-  entry.timer.unref();
-  pending.set(state, entry);
-  pendingByUser.set(entry.discordId, state);
+        await editStatus(entry.interaction, statusContainer(message));
+        removePending(entry);
+        return;
+      }
+
+      if (!status?.isPending) {
+        const message = entry.hadExistingLink
+          ? `Roblox did not complete the relink. Your current Roblox link is unchanged. Press **Relink** to try again.`
+          : `Roblox did not complete verification. Press **Verify** to try again.`;
+        await editStatus(entry.interaction, statusContainer(message));
+        removePending(entry);
+        return;
+      }
+    } catch (error) {
+      if (Date.now() - lastErrorAt >= 15_000) {
+        console.error(`Could not check Supabase verification for Discord user ${entry.discordId}`, error);
+        lastErrorAt = Date.now();
+      }
+    }
+
+    await new Promise((resolve) => setTimeout(resolve, verificationPollIntervalMs));
+  }
 }
 
-function takePending(state: string): PendingVerification | null {
-  const entry = pending.get(state);
-  if (!entry) return null;
-  clearTimeout(entry.timer);
-  pending.delete(state);
-  if (pendingByUser.get(entry.discordId) === state) pendingByUser.delete(entry.discordId);
-  return entry;
+function removePending(entry: PendingVerification) {
+  if (pending.get(entry.state) !== entry) return;
+  pending.delete(entry.state);
+  if (pendingByUser.get(entry.discordId) === entry.state) pendingByUser.delete(entry.discordId);
 }
 
-export interface VerificationCallbackResult {
-  status: number;
-  message: string;
+async function deletePendingState(state: string) {
+  await sequelize.query('DELETE FROM pending_verifications WHERE state = :state', {
+    replacements: { state },
+  });
 }
 
-export async function completeRobloxVerification(
-  state: string | null,
-  code: string | null,
-  oauthError: string | null,
-): Promise<VerificationCallbackResult> {
-  const entry = state ? takePending(state) : null;
-  if (!entry) {
-    return { status: 410, message: `This verification link expired or was already used. Return to Discord and press **Verify** again.` };
-  }
-
-  if (oauthError) {
-    const message = entry.hadExistingLink
-      ? oauthError === 'access_denied'
-        ? `You cancelled on Roblox. Your current Roblox link is unchanged. Press **Relink** to try again.`
-        : `Roblox could not verify your account. Your current Roblox link is unchanged. Press **Relink** to try again.`
-      : oauthError === 'access_denied'
-        ? `You cancelled on Roblox, so nothing changed. Press **Verify** to try again.`
-        : `Roblox could not verify your account. Press **Verify** to try again.`;
-    await editStatus(entry.interaction, statusContainer(message));
-    return { status: oauthError === 'access_denied' ? 200 : 400, message };
-  }
-  if (!code) {
-    const message = entry.hadExistingLink
-      ? `Roblox did not complete the relink. Your current Roblox link is unchanged. Press **Relink** to try again.`
-      : `Roblox did not return an authorization code, so you are NOT verified. Press **Verify** to try again.`;
-    await editStatus(entry.interaction, statusContainer(message));
-    return { status: 400, message };
-  }
-
-  let account: RobloxAccount;
-  try {
-    const config = getRobloxOAuthConfig();
-    if (!config) throw new Error('Roblox OAuth is not configured');
-    account = await exchangeRobloxAuthorizationCode(config, code, entry.codeVerifier);
-  } catch (error) {
-    console.error(`Roblox OAuth verification failed for Discord user ${entry.discordId}`, error);
-    const message = entry.hadExistingLink
-      ? `Something went wrong relinking with Roblox. Your current Roblox link is unchanged; press **Relink** and try again.`
-      : `Something went wrong verifying with Roblox, so you are NOT verified. Press **Verify** and try again.`;
-    await editStatus(entry.interaction, statusContainer(message));
-    return { status: 502, message };
-  }
-
+async function completeVerifiedAccount(entry: PendingVerification, account: RobloxAccount) {
   let previousRobloxId: string | null;
   try {
     previousRobloxId = await saveLocalLink(entry.discordId, account.robloxId);
@@ -145,14 +166,14 @@ export async function completeRobloxVerification(
         ? `That Roblox account is already linked to another member. Your current Roblox link is unchanged.`
         : `That Roblox account is already linked to another member.`;
       await editStatus(entry.interaction, statusContainer(message));
-      return { status: 409, message };
+      return;
     }
     console.error(`Failed to store Roblox ${account.robloxId} for Discord user ${entry.discordId}`, error);
     const message = entry.hadExistingLink
       ? `Something went wrong saving the new Roblox account. Your current Roblox link is unchanged; press **Relink** and try again.`
       : `Something went wrong saving your Roblox account, so you are NOT verified. Press **Verify** and try again.`;
     await editStatus(entry.interaction, statusContainer(message));
-    return { status: 500, message };
+    return;
   }
 
   let carriedOverNote = '';
@@ -173,27 +194,22 @@ export async function completeRobloxVerification(
     entry.interaction.guild ?? container.client?.guilds.cache.get(entry.guildId) ?? container.client?.guilds.cache.get(GUILD_ID);
   const member = guild ? await guild.members.fetch(entry.discordId).catch(() => null) : null;
   if (!guild || !member) {
-    const message = `You are verified as ${account.username}. Go back to Discord and press Verify to apply your roles.`;
-    await editStatus(entry.interaction, statusContainer(message));
-    return { status: 200, message };
+    await editStatus(
+      entry.interaction,
+      statusContainer(`You are verified as ${account.username}. Go back to Discord and press Verify to apply your roles.`),
+    );
+    return;
   }
 
-  await clearUnverifiedRole(guild, entry.discordId);
-  const synced = await syncMemberRoles(guild, entry.discordId, account.robloxId).catch((error) => {
-    console.error(`Failed to sync roles for ${entry.discordId} after verifying`, error);
-    return null;
-  });
-  if (synced) {
+  try {
+    await clearUnverifiedRole(guild, entry.discordId);
+    const synced = await syncMemberRoles(guild, entry.discordId, account.robloxId);
     await editStatus(entry.interaction, syncResultContainer(synced, carriedOverNote));
-    return {
-      status: 200,
-      message: `You are verified as ${account.username} and your roles have been updated. You can close this page and go back to Discord.`,
-    };
+  } catch (error) {
+    console.error(`Failed to sync roles for ${entry.discordId} after verifying`, error);
+    const message = `You are verified as ${account.username}, but your roles could not be updated. Press Verify on the panel again to retry.${carriedOverNote ? ` ${carriedOverNote}` : ''}`;
+    await editStatus(entry.interaction, statusContainer(message));
   }
-
-  const message = `You are verified as ${account.username}, but your roles could not be updated. Press Verify on the panel again to retry.${carriedOverNote ? ` ${carriedOverNote}` : ''}`;
-  await editStatus(entry.interaction, statusContainer(message));
-  return { status: 200, message };
 }
 
 export class RobloxAccountAlreadyLinkedError extends Error {

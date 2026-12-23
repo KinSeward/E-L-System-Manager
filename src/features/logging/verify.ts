@@ -60,7 +60,7 @@ async function runVerification(interaction: GuildRepliableInteraction, forceReli
   const attempt = createRobloxOAuthAttempt(config);
   const expiresAt = new Date(Date.now() + verificationLifetimeMs);
   const hasExistingLink = db?.robloxId != null;
-  trackPendingVerification(attempt.state, attempt.codeVerifier, interaction, expiresAt, hasExistingLink);
+  await trackPendingVerification(attempt.state, interaction, expiresAt, hasExistingLink);
   const minutes = Math.max(1, Math.round(verificationLifetimeMs / 60000));
   const title = hasExistingLink ? `Relink your account` : `Verify your account`;
   const linkNotice = hasExistingLink ? `Your current Roblox account stays linked unless this new verification succeeds. ` : ``;
