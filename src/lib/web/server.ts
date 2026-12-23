@@ -1,10 +1,9 @@
-// Small web server for the legal pages, the public token API (src/lib/api) and the Callisto Verify webhook. The legal
+// Small web server for the legal pages, the public token API (src/lib/api) and the Roblox OAuth callback. The legal
 // pages and the API are reached through the Cloudflare Tunnel (LEGAL_HOST / API_HOST pointing at this port).
-// Roblox verification itself lives in Callisto Verify (verify.callistoinnovations.com), a separate service.
-import { applyVerifyEvent } from '../../features/logging/applyLink';
+import { completeRobloxVerification } from '../../features/logging/applyLink';
 import { apiApp } from '../api/app';
 import { API_DOCS_URL, isApiHost } from '../api/limits';
-import { type VerifyEvent, getVerifyConfig, isValidWebhook } from '../verifyService';
+import { getRobloxOAuthConfig, ROBLOX_OAUTH_CALLBACK_PATH } from '../robloxOAuth';
 
 const DISCORD_INVITE = 'https://discord.gg/altezpi';
 const POLICY_UPDATED = '13 November 2026';
@@ -117,39 +116,32 @@ const TERMS_HTML = `<!doctype html>
 
 const LEGAL_HOST = (process.env.LEGAL_HOST ?? 'el.callistoinnovations.com').toLowerCase();
 
-/**
- * POST /hooks/verify: link events from Callisto Verify, signed with VERIFY_WEBHOOK_SECRET. The reply's `message` is
- * shown to the member on the verify site when they started from Discord.
- */
-export async function handleVerifyWebhook(request: Request): Promise<Response> {
-  const config = getVerifyConfig();
-  if (!config) return Response.json({ error: 'not_configured' }, { status: 503 });
-  const body = await request.text();
-  if (!isValidWebhook(config.webhookSecret, body, request.headers.get('x-verify-timestamp'), request.headers.get('x-verify-signature'))) {
-    return Response.json({ error: 'bad_signature' }, { status: 401 });
-  }
-  let event: VerifyEvent;
-  try {
-    event = JSON.parse(body) as VerifyEvent;
-  } catch {
-    return Response.json({ error: 'bad_body' }, { status: 400 });
-  }
-  try {
-    return Response.json(await applyVerifyEvent(event));
-  } catch (err) {
-    console.error(`Failed to apply Callisto Verify ${event.type} for ${event.discordId}: ${err}`);
-    return Response.json({ error: 'failed' }, { status: 500 }); // the service retries
-  }
+function verificationPage(message: string, status: number): Response {
+  const escaped = message.replace(/[&<>"']/g, (character) => {
+    const entities: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+    return entities[character];
+  });
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Roblox verification</title></head><body><main><h1>Roblox verification</h1><p>${escaped.replace(/\*\*/g, '')}</p></main></body></html>`;
+  return new Response(html, {
+    status,
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'Referrer-Policy': 'no-referrer',
+      'X-Content-Type-Options': 'nosniff',
+    },
+  });
 }
 
 /**
- * Starts the web server: the token API (/api on API_HOST), the Callisto Verify webhook and the legal pages.
- * Returns whether verification through Callisto Verify is available.
+ * Starts the web server: the token API (/api on API_HOST), Roblox OAuth callback and the legal pages.
  */
-export function startWebServer(): boolean {
-  const verifyConfigured = getVerifyConfig() !== null;
-  if (!verifyConfigured) {
-    console.log('Callisto Verify is not configured (VERIFY_API_URL, VERIFY_API_KEY, VERIFY_WEBHOOK_SECRET): /logging verify is unavailable.');
+export function startWebServer(): void {
+  const oauthConfigured = getRobloxOAuthConfig() !== null;
+  if (!oauthConfigured) {
+    console.log(
+      'Roblox OAuth is not configured (set ROBLOX_OAUTH_CLIENT_ID and ROBLOX_OAUTH_CLIENT_SECRET): /logging verify is unavailable.',
+    );
   }
   const port = Number(process.env.PORT) || 3000;
   Bun.serve({
@@ -159,13 +151,17 @@ export function startWebServer(): boolean {
       const host = (request.headers.get('host') ?? url.hostname).split(':')[0].toLowerCase();
       // The token API lives at API_HOST/api (el.callistoinnovations.com/api by default), next to the legal pages.
       if (isApiHost(host) && (url.pathname === '/api' || url.pathname.startsWith('/api/'))) return apiApp.fetch(request);
-      // Callisto Verify runs on this machine and calls http://127.0.0.1:PORT/hooks/verify. Requests are signed, so the
-      // route is safe on any host.
-      if (url.pathname === '/hooks/verify') {
-        return request.method === 'POST' ? handleVerifyWebhook(request) : new Response('Method not allowed', { status: 405 });
+      if (url.pathname === ROBLOX_OAUTH_CALLBACK_PATH) {
+        if (request.method !== 'GET') return new Response('Method not allowed', { status: 405 });
+        const result = await completeRobloxVerification(
+          url.searchParams.get('state'),
+          url.searchParams.get('code'),
+          url.searchParams.get('error'),
+        );
+        return verificationPage(result.message.replace(/\*\*/g, ''), result.status);
       }
       if (request.method !== 'GET') return new Response('Method not allowed', { status: 405 });
-      // Checked through the tunnel by src/lib/health.ts.
+      // Basic liveness endpoint.
       if (url.pathname === '/health') return new Response('ok');
       // The legal pages live on their own hostname (e.g. el.callistoinnovations.com).
       if (host === LEGAL_HOST) {
@@ -179,5 +175,4 @@ export function startWebServer(): boolean {
     },
   });
   console.log(`Web server listening on port ${port}; token API docs at ${API_DOCS_URL}`);
-  return verifyConfigured;
 }

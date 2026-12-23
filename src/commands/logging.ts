@@ -7,7 +7,7 @@ import { DUTY_CHOICES } from '../lib/reviews/duties';
 import { buildlog } from '../features/logging/buildLog';
 import { tokenlog } from '../features/logging/tokenLog';
 import { fetchmedal } from '../features/logging/fetchMedal';
-import { verify } from '../features/logging/verify';
+import { relink, verify } from '../features/logging/verify';
 import { ASSISTANT_OPTIONS, BUILD_TIER_CHOICES } from '../lib/reviews/logReview';
 
 /** Adds the optional assistant-1 to assistant-3 user options. Each assistant gets the same reward on approval. */
@@ -33,6 +33,7 @@ export class LoggingCommand extends Subcommand {
         { name: 'token-log', chatInputRun: guildOnly(tokenlog), preconditions: ['ELMember'] },
         { name: 'fetch-medal', chatInputRun: guildOnly(fetchmedal), preconditions: ['ELMember'] },
         { name: 'verify', chatInputRun: guildOnly(verify) },
+        { name: 'relink', chatInputRun: guildOnly(relink) },
       ],
     });
   }
@@ -132,7 +133,8 @@ export class LoggingCommand extends Subcommand {
           .addSubcommand((subcommand) =>
             // Verify
             subcommand.setName('verify').setDescription('Verify your account'),
-          ),
+          )
+          .addSubcommand((subcommand) => subcommand.setName('relink').setDescription('Change your linked Roblox account')),
       { guildIds: [GUILD_ID] },
     );
   }

@@ -82,7 +82,7 @@ export function startScheduledJobs(guild: Guild) {
       const role = await guild.roles.fetch(ROLES.NITRO_BOOSTER);
       if (!role) throw new Error(`Role ${ROLES.NITRO_BOOSTER} does not exist`);
       let list = '';
-      // One member's failure doesn't stop the others; the failures fail the run at the end so they show up in job_runs.
+      // One member's failure doesn't stop the others; failures are reported after processing everyone.
       const failed: string[] = [];
       for (const member of role.members.values()) {
         const prem = member.premiumSinceTimestamp || 0;
