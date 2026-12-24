@@ -19,7 +19,7 @@ const PURGE_LIMIT = 25;
 /** Discord errors that mean the member is really gone: left the server, or deleted their account. */
 const GONE_CODES = new Set<number>([RESTJSONErrorCodes.UnknownMember, RESTJSONErrorCodes.UnknownUser]);
 /** Pending logs are treated as unread after this delay; Discord does not expose message read status to bots. */
-const LOG_REVIEW_BUMP_DELAY_MS = 36 * 60 * 60 * 1000;
+const LOG_REVIEW_BUMP_DELAY_MS = 24 * 60 * 60 * 1000;
 
 async function bumpStaleLogs(guild: Guild): Promise<void> {
   const cutoff = new Date(Date.now() - LOG_REVIEW_BUMP_DELAY_MS);
@@ -60,7 +60,7 @@ async function bumpStaleLogs(guild: Guild): Promise<void> {
       if (!channel?.isSendable()) throw new Error(`Channel ${meta.channelId} is missing or cannot receive messages`);
       const originalMessage = await channel.messages.fetch(meta.messageId);
       await originalMessage.reply({
-        content: `Reminder: this ${log.logType} log has been awaiting review for more than 36 hours.`,
+        content: `Reminder: this ${log.logType} log has been awaiting review for more than 24 hours.`,
         allowedMentions: { parse: [] },
       });
     } catch (error) {
@@ -415,7 +415,7 @@ export function startScheduledJobs(guild: Guild) {
     `America/New_York`,
   );
 
-  // Replies to each still-pending log every 12 hours after the 36-hour review window.
+  // Replies to each still-pending log every 12 hours after the 24-hour review window.
   const logReviewBumpRefresh = new CronJob(
     `0 0 */12 * * *`,
     runJob('log-review-bumps', () => bumpStaleLogs(guild)),
