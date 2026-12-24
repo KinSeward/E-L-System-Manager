@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E&amp;L | System Manager — Exam JSON Editor</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --card-bg: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --input-bg: #ffffff;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #dc2626;
+      --danger-hover: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warn-bg: #fef3c7;
+      --warn-border: #fcd34d;
+      --warn-text: #92400e;
+      --badge-bg: #e2e8f0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #111827;
+        --card-bg: #0f172a;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #1e293b;
+        --input-bg: #0b1120;
+        --accent: #3b82f6;
+        --accent-hover: #60a5fa;
+        --success: #22c55e;
+        --success-bg: #052e16;
+        --success-border: #166534;
+        --danger: #ef4444;
+        --danger-hover: #f87171;
+        --danger-bg: #450a0a;
+        --warn-bg: #451a03;
+        --warn-border: #92400e;
+        --warn-text: #fde68a;
+        --badge-bg: #1e293b;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .file-pill {
+      font-size: 0.8rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background-color: var(--badge-bg);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Buttons */
+    button, .btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.5rem 0.95rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background-color 0.15s, border-color 0.15s, opacity 0.15s;
+    }
+
+    button:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-success {
+      background-color: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: var(--border);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background-color: var(--danger-bg);
+      border-color: var(--danger);
+    }
+
+    .btn-sm {
+      padding: 0.3rem 0.6rem;
+      font-size: 0.8rem;
+    }
+
+    /* Main container */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 5rem;
+    }
+
+    /* Upload screen */
+    .upload-screen {
+      max-width: 600px;
+      margin: 3.5rem auto;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+
+    .upload-screen h2 {
+      font-size: 1.45rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .upload-screen p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      padding: 2.25rem 1.5rem;
+      background-color: var(--card-bg);
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+      margin-bottom: 1.25rem;
+    }
+
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background-color: rgba(37, 99, 235, 0.08);
+    }
+
+    .dropzone-title {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .dropzone-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .error-banner {
+      background-color: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      text-align: left;
+      display: none;
+    }
+
+    /* Tabs & Controls */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      background: transparent;
+      padding: 0.65rem 1rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: transparent;
+    }
+
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .count-badge {
+      background-color: var(--badge-bg);
+      color: var(--text);
+      font-size: 0.75rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      margin-left: 0.25rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    /* Form Controls */
+    input[type="text"],
+    input[type="number"],
+    input[type="search"],
+    select,
+    textarea {
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background-color: var(--input-bg);
+      color: var(--text);
+      width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .filter-group input[type="search"] {
+      flex: 2;
+      min-width: 180px;
+    }
+
+    .filter-group select {
+      flex: 1;
+      min-width: 160px;
+    }
+
+    /* Question Cards */
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .q-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+
+    .q-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .q-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .id-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background-color: var(--badge-bg);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .q-actions {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .field {
+      margin-bottom: 0.9rem;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Options Grid */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.45rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: var(--card-bg);
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .option-row.is-correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .option-radio-label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      min-width: 44px;
+      user-select: none;
+    }
+
+    .option-radio-label input[type="radio"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+
+    .correct-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--success);
+      text-transform: uppercase;
+      white-space: nowrap;
+      display: none;
+    }
+
+    .option-row.is-correct .correct-tag {
+      display: inline;
+    }
+
+    /* Rubric List */
+    .rubric-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .rubric-row {
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    /* Settings panel */
+    .settings-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      max-width: 640px;
+    }
+
+    .settings-note {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      background-color: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 0.86rem;
+    }
+
+    /* Empty / Footer */
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--muted);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .bottom-add {
+      margin-top: 1.25rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--success);
+      border-left: 4px solid var(--success);
+      padding: 0.75rem 1.15rem;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      font-size: 0.9rem;
+      font-weight: 600;
+      z-index: 100;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>E&amp;L Exam Editor</h1>
+      <span id="file-pill" class="file-pill hidden">No file loaded</span>
+    </div>
+    <div id="topbar-actions" class="topbar-actions hidden">
+      <button type="button" id="btn-load-new">Open Different File</button>
+      <button type="button" id="btn-export" class="btn-success">Export JSON</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Upload Screen -->
+    <section id="upload-screen" class="upload-screen">
+      <h2>Upload Exam JSON File</h2>
+      <p>
+        Load a file like <code>specialist.json</code> to add, edit, or delete questions visually. Everything stays in your browser—nothing is sent to a server.
+      </p>
+      <div id="upload-error" class="error-banner"></div>
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload JSON file">
+        <div class="dropzone-title">Drop your .json file here, or click to browse</div>
+        <div class="dropzone-sub">Supports multiple-choice questions and written prompts</div>
+      </div>
+      <input type="file" id="file-input" accept=".json,application/json" class="hidden">
+      <button type="button" id="btn-start-blank">Start a Blank Exam Instead</button>
+    </section>
+
+    <!-- Editor Workspace -->
+    <section id="editor-workspace" class="hidden">
+      <nav class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="mc">
+          Multiple Choice <span id="mc-count" class="count-badge">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="written">
+          Written Questions <span id="written-count" class="count-badge">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="settings">
+          Exam Settings
+        </button>
+      </nav>
+
+      <!-- Multiple Choice Panel -->
+      <div id="panel-mc">
+        <div class="toolbar">
+          <div class="filter-group">
+            <input type="search" id="mc-search" placeholder="Search by question text, answer, ID, or image key...">
+            <select id="mc-category-filter">
+              <option value="">All Categories</option>
+            </select>
+          </div>
+          <button type="button" id="btn-add-mc" class="btn-primary">+ Add Question</button>
+        </div>
+
+        <div id="mc-list" class="card-list"></div>
+
+        <div class="bottom-add">
+          <button type="button" id="btn-add-mc-bottom" class="btn-primary">+ Add Question</button>
+        </div>
+      </div>
+
+      <!-- Written Panel -->
+      <div id="panel-written" class="hidden">
+        <div class="toolbar">
+          <div class="filter-group">
+            <input type="search" id="written-search" placeholder="Search written prompts or rubric points...">
+            <select id="written-category-filter">
+              <option value="">All Categories</option>
+            </select>
+          </div>
+          <button type="button" id="btn-add-written" class="btn-primary">+ Add Written Question</button>
+        </div>
+
+        <div id="written-list" class="card-list"></div>
+
+        <div class="bottom-add">
+          <button type="button" id="btn-add-written-bottom" class="btn-primary">+ Add Written Question</button>
+        </div>
+      </div>
+
+      <!-- Settings Panel -->
+      <div id="panel-settings" class="hidden">
+        <div class="settings-card">
+          <div class="field">
+            <label for="setting-title">Exam Title</label>
+            <input type="text" id="setting-title">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="setting-options">Options Per Question</label>
+              <input type="number" id="setting-options" min="2" max="10">
+            </div>
+            <div class="field">
+              <label for="setting-correct">Correct Answers Per Question</label>
+              <input type="number" id="setting-correct" min="1" max="10">
+            </div>
+          </div>
+          <div class="field">
+            <label>Question ID Maintenance</label>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.25rem;">
+              <button type="button" id="btn-renumber-mc">Renumber Multiple-Choice IDs (1, 2, 3...)</button>
+              <button type="button" id="btn-renumber-written">Renumber Written IDs (1, 2, 3...)</button>
+            </div>
+          </div>
+          <div class="settings-note">
+            <strong>Note on <code>totalQuestions</code>:</strong> When you export, <code>totalQuestions</code> is automatically updated to match the exact number of multiple-choice questions currently in the file. Existing question IDs stay unchanged unless you click a renumber button above.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <datalist id="category-suggestions"></datalist>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const OPTION_KEYS = ['A', 'B', 'C', 'D'];
+
+    let examData = null;
+    let currentFilename = 'specialist.json';
+    let hasUnsavedChanges = false;
+    let activeTab = 'mc';
+
+    // DOM elements
+    const uploadScreen = document.getElementById('upload-screen');
+    const editorWorkspace = document.getElementById('editor-workspace');
+    const topbarActions = document.getElementById('topbar-actions');
+    const filePill = document.getElementById('file-pill');
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('file-input');
+    const uploadError = document.getElementById('upload-error');
+
+    const mcList = document.getElementById('mc-list');
+    const writtenList = document.getElementById('written-list');
+    const mcCount = document.getElementById('mc-count');
+    const writtenCount = document.getElementById('written-count');
+
+    const mcSearch = document.getElementById('mc-search');
+    const mcCategoryFilter = document.getElementById('mc-category-filter');
+    const writtenSearch = document.getElementById('written-search');
+    const writtenCategoryFilter = document.getElementById('written-category-filter');
+    const categorySuggestions = document.getElementById('category-suggestions');
+
+    const settingTitle = document.getElementById('setting-title');
+    const settingOptions = document.getElementById('setting-options');
+    const settingCorrect = document.getElementById('setting-correct');
+
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+    }
+
+    function markDirty() {
+      hasUnsavedChanges = true;
+    }
+
+    window.addEventListener('beforeunload', (e) => {
+      if (hasUnsavedChanges) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
+    // File Upload Handling
+    function showUploadError(msg) {
+      uploadError.textContent = msg;
+      uploadError.style.display = 'block';
+    }
+
+    function clearUploadError() {
+      uploadError.style.display = 'none';
+      uploadError.textContent = '';
+    }
+
+    function loadJsonFile(file) {
+      clearUploadError();
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.questions)) {
+            throw new Error('This JSON file does not contain a "questions" array.');
+          }
+          currentFilename = file.name || 'exam.json';
+          initEditor(parsed);
+          showToast(`Loaded ${currentFilename}`);
+        } catch (err) {
+          showUploadError(`Could not load file: ${err.message}`);
+        }
+      };
+      reader.onerror = () => showUploadError('Failed to read the selected file.');
+      reader.readAsText(file);
+    }
+
+    dropzone.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        fileInput.click();
+      }
+    });
+
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('dragover');
+    });
+
+    dropzone.addEventListener('dragleave', () => {
+      dropzone.classList.remove('dragover');
+    });
+
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+        loadJsonFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files.length > 0) {
+        loadJsonFile(e.target.files[0]);
+        fileInput.value = '';
+      }
+    });
+
+    document.getElementById('btn-start-blank').addEventListener('click', () => {
+      currentFilename = 'exam.json';
+      initEditor({
+        title: 'New Exam',
+        totalQuestions: 0,
+        optionsPerQuestion: 4,
+        correctAnswersPerQuestion: 1,
+        questions: [],
+        written: []
+      });
+      showToast('Started a new blank exam');
+    });
+
+    document.getElementById('btn-load-new').addEventListener('click', () => {
+      if (hasUnsavedChanges && !confirm('You have unexported changes. Open a different file anyway?')) {
+        return;
+      }
+      hasUnsavedChanges = false;
+      fileInput.click();
+    });
+
+    // Initialize Editor
+    function initEditor(data) {
+      examData = data;
+      if (!Array.isArray(examData.questions)) examData.questions = [];
+      if (!Array.isArray(examData.written)) examData.written = [];
+      hasUnsavedChanges = false;
+
+      filePill.textContent = currentFilename;
+      filePill.classList.remove('hidden');
+      topbarActions.classList.remove('hidden');
+      uploadScreen.classList.add('hidden');
+      editorWorkspace.classList.remove('hidden');
+
+      settingTitle.value = examData.title || '';
+      settingOptions.value = examData.optionsPerQuestion ?? 4;
+      settingCorrect.value = examData.correctAnswersPerQuestion ?? 1;
+
+      mcSearch.value = '';
+      mcCategoryFilter.value = '';
+      writtenSearch.value = '';
+      writtenCategoryFilter.value = '';
+
+      refreshCategories();
+      renderAll();
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        document.getElementById('panel-mc').classList.toggle('hidden', activeTab !== 'mc');
+        document.getElementById('panel-written').classList.toggle('hidden', activeTab !== 'written');
+        document.getElementById('panel-settings').classList.toggle('hidden', activeTab !== 'settings');
+      });
+    });
+
+    // Settings bindings
+    settingTitle.addEventListener('input', () => {
+      examData.title = settingTitle.value;
+      markDirty();
+    });
+    settingOptions.addEventListener('input', () => {
+      examData.optionsPerQuestion = parseInt(settingOptions.value, 10) || 4;
+      markDirty();
+    });
+    settingCorrect.addEventListener('input', () => {
+      examData.correctAnswersPerQuestion = parseInt(settingCorrect.value, 10) || 1;
+      markDirty();
+    });
+
+    document.getElementById('btn-renumber-mc').addEventListener('click', () => {
+      examData.questions.forEach((q, idx) => { q.id = idx + 1; });
+      markDirty();
+      renderMC();
+      showToast('Renumbered all multiple-choice IDs');
+    });
+
+    document.getElementById('btn-renumber-written').addEventListener('click', () => {
+      examData.written.forEach((w, idx) => { w.id = idx + 1; });
+      markDirty();
+      renderWritten();
+      showToast('Renumbered all written question IDs');
+    });
+
+    // Category sync
+    function refreshCategories() {
+      const mcCats = new Set();
+      const writtenCats = new Set();
+      const allCats = new Set();
+
+      examData.questions.forEach((q) => {
+        const c = (q.category || '').trim();
+        if (c) { mcCats.add(c); allCats.add(c); }
+      });
+      examData.written.forEach((w) => {
+        const c = (w.category || '').trim();
+        if (c) { writtenCats.add(c); allCats.add(c); }
+      });
+
+      updateSelectOptions(mcCategoryFilter, Array.from(mcCats).sort());
+      updateSelectOptions(writtenCategoryFilter, Array.from(writtenCats).sort());
+
+      categorySuggestions.innerHTML = '';
+      Array.from(allCats).sort().forEach((cat) => {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        categorySuggestions.appendChild(opt);
+      });
+    }
+
+    function updateSelectOptions(selectEl, categories) {
+      const current = selectEl.value;
+      selectEl.innerHTML = '<option value="">All Categories</option>';
+      categories.forEach((cat) => {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        selectEl.appendChild(opt);
+      });
+      if (categories.includes(current)) {
+        selectEl.value = current;
+      }
+    }
+
+    function updateCounts() {
+      mcCount.textContent = examData.questions.length;
+      writtenCount.textContent = examData.written.length;
+    }
+
+    function renderAll() {
+      updateCounts();
+      renderMC();
+      renderWritten();
+    }
+
+    // Multiple Choice Rendering
+    function renderMC() {
+      mcList.innerHTML = '';
+      const query = mcSearch.value.trim().toLowerCase();
+      const catFilter = mcCategoryFilter.value;
+
+      const filtered = examData.questions
+        .map((q, index) => ({ q, index }))
+        .filter(({ q }) => {
+          if (catFilter && (q.category || '').trim() !== catFilter) return false;
+          if (!query) return true;
+          const haystack = [
+            String(q.id ?? ''),
+            q.category || '',
+            q.question || '',
+            q.image || '',
+            q.explanation || '',
+            ...Object.values(q.options || {})
+          ].join(' ').toLowerCase();
+          return haystack.includes(query);
+        });
+
+      if (filtered.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = examData.questions.length === 0
+          ? 'No multiple-choice questions yet. Click "+ Add Question" to create one.'
+          : 'No questions match your current search or category filter.';
+        mcList.appendChild(empty);
+        return;
+      }
+
+      const isFiltered = Boolean(query || catFilter);
+
+      filtered.forEach(({ q, index }) => {
+        const card = document.createElement('article');
+        card.className = 'q-card';
+
+        // Header
+        const header = document.createElement('div');
+        header.className = 'q-card-header';
+
+        const metaLeft = document.createElement('div');
+        metaLeft.className = 'q-meta-left';
+
+        const idBadge = document.createElement('span');
+        idBadge.className = 'id-badge';
+        idBadge.textContent = `ID #${q.id ?? index + 1}`;
+        metaLeft.appendChild(idBadge);
+
+        const actions = document.createElement('div');
+        actions.className = 'q-actions';
+
+        const btnUp = makeBtn('↑', 'btn-sm', () => moveMC(index, -1));
+        btnUp.title = 'Move Up';
+        btnUp.disabled = isFiltered || index === 0;
+
+        const btnDown = makeBtn('↓', 'btn-sm', () => moveMC(index, 1));
+        btnDown.title = 'Move Down';
+        btnDown.disabled = isFiltered || index === examData.questions.length - 1;
+
+        const btnDup = makeBtn('Duplicate', 'btn-sm', () => duplicateMC(index));
+        const btnDel = makeBtn('Delete', 'btn-sm btn-danger', () => deleteMC(index));
+
+        actions.append(btnUp, btnDown, btnDup, btnDel);
+        header.append(metaLeft, actions);
+        card.appendChild(header);
+
+        // Category & Image row
+        const row = document.createElement('div');
+        row.className = 'field-row';
+
+        const catField = document.createElement('div');
+        catField.className = 'field';
+        const catLabel = document.createElement('label');
+        catLabel.textContent = 'Category';
+        const catInput = document.createElement('input');
+        catInput.type = 'text';
+        catInput.setAttribute('list', 'category-suggestions');
+        catInput.placeholder = 'e.g. Self Defence';
+        catInput.value = q.category || '';
+        catInput.addEventListener('input', () => {
+          q.category = catInput.value;
+          markDirty();
+        });
+        catInput.addEventListener('blur', refreshCategories);
+        catField.append(catLabel, catInput);
+
+        const imgField = document.createElement('div');
+        imgField.className = 'field';
+        const imgLabel = document.createElement('label');
+        imgLabel.textContent = 'Image Key (Optional)';
+        const imgInput = document.createElement('input');
+        imgInput.type = 'text';
+        imgInput.placeholder = 'Leave blank if no image (e.g. spec-rcp-1)';
+        imgInput.value = q.image || '';
+        imgInput.addEventListener('input', () => {
+          const val = imgInput.value.trim();
+          if (val) {
+            q.image = val;
+          } else {
+            delete q.image;
+          }
+          markDirty();
+        });
+        imgField.append(imgLabel, imgInput);
+
+        row.append(catField, imgField);
+        card.appendChild(row);
+
+        // Question text
+        const qField = document.createElement('div');
+        qField.className = 'field';
+        const qLabel = document.createElement('label');
+        qLabel.textContent = 'Question';
+        const qTextarea = document.createElement('textarea');
+        qTextarea.placeholder = 'Enter the question text...';
+        qTextarea.value = q.question || '';
+        qTextarea.addEventListener('input', () => {
+          q.question = qTextarea.value;
+          markDirty();
+        });
+        qField.append(qLabel, qTextarea);
+        card.appendChild(qField);
+
+        // Options
+        const optField = document.createElement('div');
+        optField.className = 'field';
+        const optLabel = document.createElement('label');
+        optLabel.textContent = 'Answers (Select the radio button for the correct answer)';
+        const optList = document.createElement('div');
+        optList.className = 'options-list';
+
+        if (!q.options || typeof q.options !== 'object') {
+          q.options = { A: '', B: '', C: '', D: '' };
+        }
+        const keys = Array.from(new Set([...OPTION_KEYS, ...Object.keys(q.options)]));
+        const radioName = `correct-q-${index}-${q.id}`;
+
+        keys.forEach((key) => {
+          const optRow = document.createElement('div');
+          optRow.className = 'option-row' + (q.correctAnswer === key ? ' is-correct' : '');
+
+          const radioLabel = document.createElement('label');
+          radioLabel.className = 'option-radio-label';
+          radioLabel.style.marginBottom = '0';
+          radioLabel.style.textTransform = 'none';
+          radioLabel.style.color = 'inherit';
+
+          const radio = document.createElement('input');
+          radio.type = 'radio';
+          radio.name = radioName;
+          radio.value = key;
+          radio.checked = q.correctAnswer === key;
+          radio.addEventListener('change', () => {
+            q.correctAnswer = key;
+            markDirty();
+            optList.querySelectorAll('.option-row').forEach((r) => r.classList.remove('is-correct'));
+            optRow.classList.add('is-correct');
+          });
+
+          const keySpan = document.createElement('span');
+          keySpan.textContent = key;
+          radioLabel.append(radio, keySpan);
+
+          const optInput = document.createElement('input');
+          optInput.type = 'text';
+          optInput.placeholder = `Option ${key}`;
+          optInput.value = q.options[key] ?? '';
+          optInput.addEventListener('input', () => {
+            q.options[key] = optInput.value;
+            markDirty();
+          });
+
+          const correctTag = document.createElement('span');
+          correctTag.className = 'correct-tag';
+          correctTag.textContent = 'Correct';
+
+          optRow.append(radioLabel, optInput, correctTag);
+          optList.appendChild(optRow);
+        });
+
+        optField.append(optLabel, optList);
+        card.appendChild(optField);
+
+        // Explanation
+        const expField = document.createElement('div');
+        expField.className = 'field';
+        const expLabel = document.createElement('label');
+        expLabel.textContent = 'Explanation (Optional)';
+        const expTextarea = document.createElement('textarea');
+        expTextarea.placeholder = 'Explain why the correct answer is right...';
+        expTextarea.value = q.explanation || '';
+        expTextarea.addEventListener('input', () => {
+          q.explanation = expTextarea.value;
+          markDirty();
+        });
+        expField.append(expLabel, expTextarea);
+        card.appendChild(expField);
+
+        mcList.appendChild(card);
+      });
+    }
+
+    function getNextId(arr) {
+      return arr.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0) + 1;
+    }
+
+    function addMC() {
+      const newQ = {
+        id: getNextId(examData.questions),
+        category: mcCategoryFilter.value || '',
+        question: '',
+        options: { A: '', B: '', C: '', D: '' },
+        correctAnswer: 'A',
+        explanation: ''
+      };
+      examData.questions.push(newQ);
+      markDirty();
+      mcSearch.value = '';
+      updateCounts();
+      renderMC();
+      mcList.lastElementChild?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast(`Added Question #${newQ.id}`);
+    }
+
+    function duplicateMC(index) {
+      const orig = examData.questions[index];
+      const copy = JSON.parse(JSON.stringify(orig));
+      copy.id = getNextId(examData.questions);
+      examData.questions.splice(index + 1, 0, copy);
+      markDirty();
+      updateCounts();
+      renderMC();
+      showToast(`Duplicated as Question #${copy.id}`);
+    }
+
+    function moveMC(index, delta) {
+      const target = index + delta;
+      if (target < 0 || target >= examData.questions.length) return;
+      [examData.questions[index], examData.questions[target]] =
+        [examData.questions[target], examData.questions[index]];
+      markDirty();
+      renderMC();
+    }
+
+    function deleteMC(index) {
+      const q = examData.questions[index];
+      if (!confirm(`Delete Question #${q.id ?? index + 1}?`)) return;
+      examData.questions.splice(index, 1);
+      markDirty();
+      updateCounts();
+      refreshCategories();
+      renderMC();
+      showToast('Question deleted');
+    }
+
+    // Written Questions Rendering
+    function renderWritten() {
+      writtenList.innerHTML = '';
+      const query = writtenSearch.value.trim().toLowerCase();
+      const catFilter = writtenCategoryFilter.value;
+
+      const filtered = examData.written
+        .map((w, index) => ({ w, index }))
+        .filter(({ w }) => {
+          if (catFilter && (w.category || '').trim() !== catFilter) return false;
+          if (!query) return true;
+          const haystack = [
+            String(w.id ?? ''),
+            w.category || '',
+            w.prompt || '',
+            ...(Array.isArray(w.rubric) ? w.rubric : [])
+          ].join(' ').toLowerCase();
+          return haystack.includes(query);
+        });
+
+      if (filtered.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = examData.written.length === 0
+          ? 'No written questions yet. Click "+ Add Written Question" to create one.'
+          : 'No written questions match your current search or category filter.';
+        writtenList.appendChild(empty);
+        return;
+      }
+
+      const isFiltered = Boolean(query || catFilter);
+
+      filtered.forEach(({ w, index }) => {
+        const card = document.createElement('article');
+        card.className = 'q-card';
+
+        const header = document.createElement('div');
+        header.className = 'q-card-header';
+
+        const metaLeft = document.createElement('div');
+        metaLeft.className = 'q-meta-left';
+        const idBadge = document.createElement('span');
+        idBadge.className = 'id-badge';
+        idBadge.textContent = `Written #${w.id ?? index + 1}`;
+        metaLeft.appendChild(idBadge);
+
+        const actions = document.createElement('div');
+        actions.className = 'q-actions';
+        const btnUp = makeBtn('↑', 'btn-sm', () => moveWritten(index, -1));
+        btnUp.disabled = isFiltered || index === 0;
+        const btnDown = makeBtn('↓', 'btn-sm', () => moveWritten(index, 1));
+        btnDown.disabled = isFiltered || index === examData.written.length - 1;
+        const btnDel = makeBtn('Delete', 'btn-sm btn-danger', () => deleteWritten(index));
+        actions.append(btnUp, btnDown, btnDel);
+
+        header.append(metaLeft, actions);
+        card.appendChild(header);
+
+        // Category
+        const catField = document.createElement('div');
+        catField.className = 'field';
+        const catLabel = document.createElement('label');
+        catLabel.textContent = 'Category';
+        const catInput = document.createElement('input');
+        catInput.type = 'text';
+        catInput.setAttribute('list', 'category-suggestions');
+        catInput.value = w.category || '';
+        catInput.addEventListener('input', () => {
+          w.category = catInput.value;
+          markDirty();
+        });
+        catInput.addEventListener('blur', refreshCategories);
+        catField.append(catLabel, catInput);
+        card.appendChild(catField);
+
+        // Prompt
+        const promptField = document.createElement('div');
+        promptField.className = 'field';
+        const promptLabel = document.createElement('label');
+        promptLabel.textContent = 'Scenario / Prompt';
+        const promptTextarea = document.createElement('textarea');
+        promptTextarea.value = w.prompt || '';
+        promptTextarea.addEventListener('input', () => {
+          w.prompt = promptTextarea.value;
+          markDirty();
+        });
+        promptField.append(promptLabel, promptTextarea);
+        card.appendChild(promptField);
+
+        // Rubric
+        const rubricField = document.createElement('div');
+        rubricField.className = 'field';
+        const rubricLabel = document.createElement('label');
+        rubricLabel.textContent = 'Grading Rubric Points';
+
+        if (!Array.isArray(w.rubric)) w.rubric = [];
+        const rubricList = document.createElement('div');
+        rubricList.className = 'rubric-list';
+
+        w.rubric.forEach((point, rIdx) => {
+          const rRow = document.createElement('div');
+          rRow.className = 'rubric-row';
+
+          const rInput = document.createElement('input');
+          rInput.type = 'text';
+          rInput.value = point;
+          rInput.placeholder = 'Rubric point...';
+          rInput.addEventListener('input', () => {
+            w.rubric[rIdx] = rInput.value;
+            markDirty();
+          });
+
+          const rDel = makeBtn('×', 'btn-sm btn-danger', () => {
+            w.rubric.splice(rIdx, 1);
+            markDirty();
+            renderWritten();
+          });
+          rDel.title = 'Remove rubric point';
+
+          rRow.append(rInput, rDel);
+          rubricList.appendChild(rRow);
+        });
+
+        const btnAddRubric = makeBtn('+ Add Rubric Point', 'btn-sm', () => {
+          w.rubric.push('');
+          markDirty();
+          renderWritten();
+        });
+
+        rubricField.append(rubricLabel, rubricList, btnAddRubric);
+        card.appendChild(rubricField);
+
+        writtenList.appendChild(card);
+      });
+    }
+
+    function addWritten() {
+      const newW = {
+        id: getNextId(examData.written),
+        category: writtenCategoryFilter.value || '',
+        prompt: '',
+        rubric: ['']
+      };
+      examData.written.push(newW);
+      markDirty();
+      writtenSearch.value = '';
+      updateCounts();
+      renderWritten();
+      writtenList.lastElementChild?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast(`Added Written Question #${newW.id}`);
+    }
+
+    function moveWritten(index, delta) {
+      const target = index + delta;
+      if (target < 0 || target >= examData.written.length) return;
+      [examData.written[index], examData.written[target]] =
+        [examData.written[target], examData.written[index]];
+      markDirty();
+      renderWritten();
+    }
+
+    function deleteWritten(index) {
+      const w = examData.written[index];
+      if (!confirm(`Delete Written Question #${w.id ?? index + 1}?`)) return;
+      examData.written.splice(index, 1);
+      markDirty();
+      updateCounts();
+      refreshCategories();
+      renderWritten();
+      showToast('Written question deleted');
+    }
+
+    function makeBtn(text, className, onClick) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = className;
+      btn.textContent = text;
+      btn.addEventListener('click', onClick);
+      return btn;
+    }
+
+    // Event bindings for Add & Filter
+    document.getElementById('btn-add-mc').addEventListener('click', addMC);
+    document.getElementById('btn-add-mc-bottom').addEventListener('click', addMC);
+    document.getElementById('btn-add-written').addEventListener('click', addWritten);
+    document.getElementById('btn-add-written-bottom').addEventListener('click', addWritten);
+
+    mcSearch.addEventListener('input', renderMC);
+    mcCategoryFilter.addEventListener('change', renderMC);
+    writtenSearch.addEventListener('input', renderWritten);
+    writtenCategoryFilter.addEventListener('change', renderWritten);
+
+    // Export JSON
+    document.getElementById('btn-export').addEventListener('click', () => {
+      const warnings = [];
+      examData.questions.forEach((q, idx) => {
+        const label = `Question #${q.id ?? idx + 1}`;
+        if (!q.question || !q.question.trim()) warnings.push(`${label} has no question text.`);
+        if (!q.correctAnswer || !q.options || !q.options[q.correctAnswer]?.trim()) {
+          warnings.push(`${label} has an empty or missing correct answer.`);
+        }
+      });
+
+      if (warnings.length > 0) {
+        const preview = warnings.slice(0, 5).join('\n');
+        const extra = warnings.length > 5 ? `\n...and ${warnings.length - 5} more.` : '';
+        if (!confirm(`Heads up — there are a few incomplete fields:\n\n${preview}${extra}\n\nExport anyway?`)) {
+          return;
+        }
+      }
+
+      // Build clean export object preserving any extra top-level keys
+      const exportObj = {
+        ...examData,
+        totalQuestions: examData.questions.length,
+        questions: examData.questions.map((q) => {
+          const clean = {
+            id: q.id,
+            category: q.category || '',
+          };
+          if (q.image && q.image.trim()) {
+            clean.image = q.image.trim();
+          }
+          clean.question = q.question || '';
+          clean.options = q.options;
+          clean.correctAnswer = q.correctAnswer || 'A';
+          clean.explanation = q.explanation ?? '';
+          return clean;
+        }),
+        written: examData.written.map((w) => ({
+          id: w.id,
+          category: w.category || '',
+          prompt: w.prompt || '',
+          rubric: (w.rubric || []).map((r) => r.trim()).filter(Boolean)
+        }))
+      };
+
+      const jsonString = JSON.stringify(exportObj, null, 2);
+      const blob = new Blob([jsonString], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = currentFilename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+
+      hasUnsavedChanges = false;
+      showToast(`Exported ${currentFilename}`);
+    });
+  </script>
+</body>
+</html>
