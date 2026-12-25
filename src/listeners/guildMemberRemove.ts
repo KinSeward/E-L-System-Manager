@@ -5,9 +5,10 @@ import { CHANNELS, ROLES } from '../lib/constants';
 import { UserData } from '../lib/database/models';
 import { sendToChannel } from '../lib/discord';
 import { recordEvent } from '../lib/events';
-import { exile, getRankInGroup } from '../lib/roblox';
+import { getRankInGroup } from '../lib/roblox';
+import { requestKick } from '../lib/kickRequests';
 
-type LeaveOutcome = 'not_el' | 'unverified' | 'not_in_group' | 'kicked' | 'kick_failed';
+type LeaveOutcome = 'not_el' | 'unverified' | 'not_in_group' | 'suspended' | 'kick_failed';
 
 export class GuildMemberRemoveListener extends Listener<typeof Events.GuildMemberRemove> {
   public constructor(context: Listener.LoaderContext, options: Listener.Options) {
@@ -48,14 +49,21 @@ export class GuildMemberRemoveListener extends Listener<typeof Events.GuildMembe
       return 'not_in_group';
     }
 
-    if (playerRank !== undefined && (await exile(robloxId))) {
-      sendToChannel(member.guild, CHANNELS.TRANSACTIONS, {
-        content: `<@${member.id}> has left the server and been kicked from the E&L group, display name: ${name}.`,
+    if (playerRank !== undefined && playerRank > 0) {
+      const outcome = await requestKick({
+        robloxId,
+        discordId: member.id,
+        previousRank: playerRank,
+        robloxName: name,
+        reason: 'Left the Discord server',
       });
-      return 'kicked';
+      sendToChannel(member.guild, CHANNELS.TRANSACTIONS, {
+        content: `<@${member.id}> has left the server and was ${outcome.demoted ? 'demoted to Suspended' : 'could not be demoted automatically'}; a manual Roblox group kick was requested, display name: ${name}.`,
+      });
+      return outcome.demoted ? 'suspended' : 'kick_failed';
     }
     sendToChannel(member.guild, CHANNELS.TRANSACTIONS, {
-      content: `<@${member.id}> has left the server but could NOT be kicked from the E&L group automatically. Please remove them by hand: https://www.roblox.com/users/${robloxId}/profile (display name: ${name}).`,
+    content: `<@${member.id}> has left the server and could not be queued automatically. Please demote and remove them by hand: https://www.roblox.com/users/${robloxId}/profile (display name: ${name}).`,
     });
     return 'kick_failed';
   }

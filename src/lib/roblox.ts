@@ -1,11 +1,11 @@
 // Every Roblox call the bot makes goes through this file.
 //
-// Open Cloud (API key) does everything it supports: reading users, reading and changing group roles.
-// The account cookie is used for exactly one thing Open Cloud cannot do: removing a member from the group.
+// Open Cloud (API key) does everything we support: reading users, reading memberships, and changing group roles.
+// Roblox removals are handled manually: this bot demotes users to Suspended rank and stores a kick request.
 // Other groups (the main group, other departments) are only ever read, through public endpoints.
 import { setTimeout as sleep } from 'node:timers/promises';
 import { configureServer, fetchApi } from 'rozod';
-import { deleteGroupsGroupidUsersUserid, getGroupsGroupidRoles, getGroupsGroupidRolesRolesetidUsers } from 'rozod/endpoints/groupsv1';
+import { getGroupsGroupidRoles, getGroupsGroupidRolesRolesetidUsers } from 'rozod/endpoints/groupsv1';
 import { getUsersUseridGroupsRoles } from 'rozod/endpoints/groupsv2';
 import { postUsernamesUsers } from 'rozod/endpoints/usersv1';
 import {
@@ -19,16 +19,11 @@ import { ROBLOX_GROUP_ID } from './constants';
 
 const GROUP = String(ROBLOX_GROUP_ID);
 
-let hasCookie = false;
-
 /** Reads the credentials from the environment. Call once at startup. */
 export function configureRoblox(): void {
   const cloudKey = process.env.ROBLOX_CLOUD_KEY || undefined;
-  const cookie = process.env.ROBLOX_COOKIE || undefined;
-  hasCookie = cookie !== undefined;
-  configureServer({ cloudKey, cookies: cookie });
+  configureServer({ cloudKey });
   if (!cloudKey) console.log('ROBLOX_CLOUD_KEY is not set: Roblox lookups and rank changes will fail.');
-  if (!cookie) console.log('ROBLOX_COOKIE is not set: members cannot be exiled automatically.');
 }
 
 export interface RobloxUser {
@@ -230,22 +225,3 @@ export async function changeRank(userId: string | number, change: number): Promi
   await setRank(userId, target);
 }
 
-/** Whether exile() can work at all (ROBLOX_COOKIE is set). */
-export function canExile(): boolean {
-  return hasCookie;
-}
-
-/**
- * Removes a member from the group. Returns false (after logging why) when that is not possible,
- * so callers can ask a human to do it instead.
- */
-export async function exile(userId: string | number): Promise<boolean> {
-  if (!hasCookie) return false;
-  try {
-    await fetchApi(deleteGroupsGroupidUsersUserid, { groupId: ROBLOX_GROUP_ID, userId: Number(userId) }, { throwOnError: true });
-    return true;
-  } catch (err) {
-    console.log(`Error exiling Roblox user ${userId}: ${err}`);
-    return false;
-  }
-}

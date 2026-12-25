@@ -7,12 +7,13 @@ import { CHANNELS, ROLES } from '../constants';
 import { sequelize } from '../database/connections';
 import { requireRole, sendToChannel } from '../discord';
 import * as roblox from '../roblox';
-import { BuildLog, CasinoAccount, Event, JobTracker, Medal, Suspended, TempRole, TokenLog, TraineeTicker, UserData } from '../database/models';
+import { BuildLog, CasinoAccount, Event, JobTracker, KickRequest, Medal, Suspended, TempRole, TokenLog, TraineeTicker, UserData } from '../database/models';
 import type { JobCounter } from '../database/models';
 import { recordEvent } from '../events';
 import { runJob } from './runJob';
 import { tickVerifyDrive } from '../verifyDrive';
 import { Op } from 'sequelize';
+import { requestKick } from '../kickRequests';
 
 /** The most members one daily refresh may purge. A bigger purge is almost certainly a mistake, so it alerts instead. */
 const PURGE_LIMIT = 25;
@@ -252,7 +253,12 @@ export function startScheduledJobs(guild: Guild) {
                 return;
               });
               if (playerRank === 2) {
-                await roblox.exile(Number(rbId));
+                await requestKick({
+                  robloxId: rbId,
+                  discordId: virtmember.id,
+                  previousRank: playerRank ?? null,
+                  reason: 'Trainee exam incomplete after 14 days',
+                });
               }
               if (virtmember.roles.cache.some((role) => role.id === elrole.id)) {
                 virtmember.roles.remove(elrole).catch((err) => {
@@ -270,7 +276,12 @@ export function startScheduledJobs(guild: Guild) {
               return;
             });
             if ((playerRank ?? 0) > 0) {
-              await roblox.exile(Number(rbId));
+              await requestKick({
+                robloxId: rbId,
+                discordId: entry.userId,
+                previousRank: playerRank ?? null,
+                reason: 'Trainee exam incomplete after 14 days',
+              });
             }
             await TraineeTicker.destroy({ where: { robloxId: rbId } });
             list += `<@${entry.userId}> `;
@@ -278,24 +289,57 @@ export function startScheduledJobs(guild: Guild) {
         } else if ((now - created < 1036800 && now - created > 604800) && (now - updated > 86345)) { // DAILY; 7 DAYS LEFT WARNING MESSAGES
           if (virtmember) {
             if (virtmember.roles.cache.some((role) => role.id === trrole.id)) {
-              virtmember.send(`You have **${Math.floor((1209600 - (now - created)) / 86400)} days** left to complete your Trainee Exam before you are kicked from Engineering & Logistics!`).catch(() => console.log(`User has DMs disabled`));
+              virtmember.send(`You have **${Math.floor((1209600 - (now - created)) / 86400)} days** left to complete your Trainee Exam before you are demoted and queued for removal from Engineering & Logistics!`).catch(() => console.log(`User has DMs disabled`));
               await TraineeTicker.update({ userId: entry.userId }, { where: { userId: entry.userId } });
             }
           }
         } else if ((now - created < 1209600 && now - created > 1036800) && (now - updated > 18000)) { // EVERY 5 HOURS; 2 DAYS LEFT WARNING MESSAGES
           if (virtmember) {
             if (virtmember.roles.cache.some((role) => role.id === trrole.id)) {
-              virtmember.send(`You have **${Math.floor((1209600 - (now - created)) / 3600)} hours** left to complete your Trainee Exam before you are kicked from Engineering & Logistics! Please click [here](https://discord.com/channels/1204054562311512084/1204106627574399036/1571758341548675073) to conduct it NOW.`).catch(() => console.log(`User has DMs disabled`));
+              virtmember.send(`You have **${Math.floor((1209600 - (now - created)) / 3600)} hours** left to complete your Trainee Exam before you are demoted and queued for removal from Engineering & Logistics! Please click [here](https://discord.com/channels/1204054562311512084/1204106627574399036/1571758341548675073) to conduct it NOW.`).catch(() => console.log(`User has DMs disabled`));
               await TraineeTicker.update({ userId: entry.userId }, { where: { userId: entry.userId } });
             }
           }
         }
       }
       if (!(list === '') && list.length < 2000) {
-        sendToChannel(guild, CHANNELS.TRANSACTIONS, { content: `Trainees ${list} have been kicked from E&L` });
+        sendToChannel(guild, CHANNELS.TRANSACTIONS, { content: `Trainees ${list} have been demoted and queued for manual Roblox removal` });
       } else if (list.length >= 2000) {
-        sendToChannel(guild, CHANNELS.TRANSACTIONS, { content: `Too many users to list have kicked from E&L` });
+        sendToChannel(guild, CHANNELS.TRANSACTIONS, { content: `Too many users to list have been demoted and queued for manual Roblox removal` });
       } // E&L Token Transactions Channel ID (1274037246663725126)
+    }),
+    null,
+    true,
+    `America/New_York`,
+  );
+
+  // PENDING ROBLOX GROUP REMOVALS
+  const kickRequestRefresh = new CronJob(
+    `0 0 12 * * *`,
+    runJob('roblox-kick-requests', async () => {
+      const requests = await KickRequest.findAll({ where: { status: 'pending' } });
+      if (requests.length === 0) return;
+
+      const lines = requests.map((request) => {
+        const identity = request.discordId ? `<@${request.discordId}> / ` : '';
+        const name = request.robloxName ? ` (${request.robloxName})` : '';
+        const previous = request.previousRank !== null ? `; previous rank ${request.previousRank}` : '';
+        return `- ${identity}https://www.roblox.com/users/${request.robloxId}/profile${name}${previous}; ${request.reason}`;
+      });
+      for (let start = 0; start < lines.length; start += 10) {
+        const chunk = lines.slice(start, start + 10).join('\n');
+        await sendToChannel(guild, CHANNELS.EXEC_CHAT, {
+          content:
+            `**Daily Roblox kick list**\n` +
+            `${chunk}\n` +
+            `These users should be demoted to Suspended rank first and then removed manually from the Roblox group.`,
+          allowedMentions: { parse: [] },
+        });
+      }
+      await KickRequest.update(
+        { notifiedAt: new Date() },
+        { where: { status: 'pending' } },
+      );
     }),
     null,
     true,

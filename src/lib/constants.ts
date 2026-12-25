@@ -28,6 +28,8 @@ export const ADMIN_ROLE_IDS: readonly string[] = ['1213872066261159966', '121387
 export const CHANNELS = {
   /** Transaction/audit log; also receives the boot notice. */
   TRANSACTIONS: '1570918178434056222',
+  /** Executives review users who still need to be removed from the Roblox group. */
+  EXEC_CHAT: '1269267297097482304',
   NOTICES: '1260207176157237258',
   DATABASE_REFRESH: '1570918178434056222',
   BOOSTS: '1384602823261683823',

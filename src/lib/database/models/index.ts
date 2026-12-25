@@ -56,6 +56,35 @@ Suspended.init(
   { sequelize, modelName: 'Suspended', tableName: 'suspensions' },
 );
 
+export type KickRequestStatus = 'pending' | 'resolved' | 'cancelled';
+
+/** A member who should be removed from the Roblox group by a human, kept while Open Cloud lacks removal support. */
+export class KickRequest extends TimestampedModel<InferAttributes<KickRequest>, InferCreationAttributes<KickRequest>> {
+  declare id: CreationOptional<number>;
+  declare robloxId: string;
+  declare robloxName: CreationOptional<string | null>;
+  declare discordId: CreationOptional<string | null>;
+  declare previousRank: CreationOptional<number | null>;
+  declare reason: string;
+  declare status: CreationOptional<KickRequestStatus>;
+  declare notifiedAt: CreationOptional<Date | null>;
+  declare resolvedAt: CreationOptional<Date | null>;
+}
+KickRequest.init(
+  {
+    id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
+    robloxId: { type: DataTypes.STRING, allowNull: false },
+    robloxName: { type: DataTypes.STRING, defaultValue: null, allowNull: true },
+    discordId: { type: DataTypes.STRING, defaultValue: null, allowNull: true },
+    previousRank: { type: DataTypes.INTEGER, defaultValue: null, allowNull: true },
+    reason: { type: DataTypes.TEXT, allowNull: false },
+    status: { type: DataTypes.STRING, defaultValue: 'pending', allowNull: false },
+    notifiedAt: { type: DataTypes.DATE, defaultValue: null, allowNull: true },
+    resolvedAt: { type: DataTypes.DATE, defaultValue: null, allowNull: true },
+  },
+  { sequelize, modelName: 'KickRequest', tableName: 'roblox_kick_requests', indexes: [{ fields: ['robloxId', 'status'] }] },
+);
+
 export class TempRole extends TimestampedModel<InferAttributes<TempRole>, InferCreationAttributes<TempRole>> {
   declare keyId: string;
   declare userId: string;
@@ -322,7 +351,7 @@ export type EventKind =
   | 'casino_round'
   | 'member_suspended'
   | 'member_unsuspended'
-  /** meta.outcome: not_el, unverified, not_in_group, kicked or kick_failed. */
+  /** meta.outcome: not_el, unverified, not_in_group, suspended or kick_failed. */
   | 'member_left'
   /** A member linked their Roblox account for the first time. */
   | 'member_verified'

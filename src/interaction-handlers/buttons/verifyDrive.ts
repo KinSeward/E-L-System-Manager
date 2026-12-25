@@ -61,7 +61,7 @@ export class VerifyDriveHandler extends InteractionHandler {
       const result = await executePurge(interaction.guild, drive);
       await interaction.editReply({
         content:
-          `${interaction.message.content}\n\n**Confirmed by ${interaction.user}.** Removed roles from ${result.rolesRemoved} members and kicked ${result.kicked} from the group` +
+          `${interaction.message.content}\n\n**Confirmed by ${interaction.user}.** Removed roles from ${result.rolesRemoved} members and queued ${result.demoted} for manual Roblox removal after demotion to Suspended` +
           `${result.roleFailures.length + result.kickFailures.length ? ` (${result.roleFailures.length + result.kickFailures.length} failed, see the result message)` : ''}.`,
         allowedMentions: { parse: [] },
       });

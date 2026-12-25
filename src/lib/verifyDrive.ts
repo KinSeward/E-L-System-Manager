@@ -8,6 +8,7 @@ import { Suspended, UserData, VerifyDrive } from './database/models';
 import { dmUser, sendToChannel } from './discord';
 import { recordEvent } from './events';
 import * as roblox from './roblox';
+import { requestKick } from './kickRequests';
 
 export const VERIFY_DRIVE_DAYS = 7;
 const HOUR_MS = 60 * 60 * 1000;
@@ -100,7 +101,7 @@ async function dmFinalWarnings(guild: Guild, drive: VerifyDrive, members: GuildM
 export interface PurgePlan {
   /** Unverified E&L members who lose their roles. */
   discord: GuildMember[];
-  /** Group members (rank 2-6) with no linked account, who get kicked from the group. */
+  /** Group members (rank 2-6) with no linked account, who are demoted and queued for a manual kick. */
   group: roblox.GroupMember[];
   /** Group members with no linked account who are protected by rank, for manual review. */
   protectedUnlinked: roblox.GroupMember[];
@@ -131,10 +132,10 @@ function planFile(plan: PurgePlan, name: string): AttachmentBuilder {
     `Unverified E&L members who lose their roles (${plan.discord.length}):`,
     ...plan.discord.map(describeMember),
     '',
-    `Roblox group members kicked: not linked, rank ${MIN_KICK_RANK}-${PROTECTED_MIN_RANK - 1} (${plan.group.length}):`,
+    `Roblox group members queued for manual removal: not linked, rank ${MIN_KICK_RANK}-${PROTECTED_MIN_RANK - 1} (${plan.group.length}):`,
     ...plan.group.map((member) => `${member.robloxId} (rank ${member.rank})`),
     '',
-    `Not linked but protected (rank ${PROTECTED_MIN_RANK}+), NOT kicked; check by hand (${plan.protectedUnlinked.length}):`,
+    `Not linked but protected (rank ${PROTECTED_MIN_RANK}+), not queued for removal; check by hand (${plan.protectedUnlinked.length}):`,
     ...plan.protectedUnlinked.map((member) => `${member.robloxId} (rank ${member.rank})`),
   ];
   return new AttachmentBuilder(Buffer.from(lines.join('\n'), 'utf8'), { name });
@@ -151,16 +152,13 @@ export function previewButtons(driveId: number): ActionRowBuilder<ButtonBuilder>
 async function postPreview(guild: Guild, drive: VerifyDrive): Promise<void> {
   const plan = await buildPurgePlan(guild);
   const buttons = previewButtons(drive.id);
-  const cookieNote = roblox.canExile()
-    ? ''
-    : `\n⚠️ ROBLOX_COOKIE is not set, so group kicks can't happen automatically; the list is attached for doing it by hand.`;
   const message = await sendToChannel(guild, CHANNELS.TRANSACTIONS, {
     content:
       `**Verification drive deadline reached.** An admin has to confirm before anything is removed.\n` +
       `- **${plan.discord.length}** unverified E&L members will lose the E&L and rank roles\n` +
-      `- **${plan.group.length}** Roblox group members (rank ${MIN_KICK_RANK}-${PROTECTED_MIN_RANK - 1}) with no linked account will be kicked from the group\n` +
+      `- **${plan.group.length}** Roblox group members (rank ${MIN_KICK_RANK}-${PROTECTED_MIN_RANK - 1}) with no linked account will be demoted to Suspended and queued for a manual kick\n` +
       `- **${plan.protectedUnlinked.length}** group members at rank ${PROTECTED_MIN_RANK}+ aren't linked; they are protected and won't be kicked\n` +
-      `The lists are worked out again when Confirm is pressed, so anyone who verifies before then is spared.${cookieNote}`,
+      `The lists are worked out again when Confirm is pressed, so anyone who verifies before then is spared.`,
     files: [planFile(plan, `verify-drive-${drive.id}-preview.txt`)],
     components: [buttons],
     allowedMentions: { parse: [] },
@@ -287,7 +285,7 @@ export async function cancelVerifyDrive(guild: Guild, drive: VerifyDrive): Promi
 export interface PurgeResult {
   rolesRemoved: number;
   roleFailures: string[];
-  kicked: number;
+  demoted: number;
   kickFailures: string[];
   protectedUnlinked: number;
 }
@@ -310,10 +308,15 @@ export async function executePurge(guild: Guild, drive: VerifyDrive): Promise<Pu
     }
   }
 
-  let kicked = 0;
+  let demoted = 0;
   const kickFailures: string[] = [];
   for (const member of plan.group) {
-    if (roblox.canExile() && (await roblox.exile(member.robloxId))) kicked++;
+    const outcome = await requestKick({
+      robloxId: member.robloxId,
+      previousRank: member.rank,
+      reason: 'Unverified member removed by verification drive',
+    });
+    if (outcome.demoted) demoted++;
     else kickFailures.push(`${member.robloxId} (rank ${member.rank})`);
     await sleep(250);
   }
@@ -322,18 +325,18 @@ export async function executePurge(guild: Guild, drive: VerifyDrive): Promise<Pu
   await recordEvent('verify_drive_finished', {
     actorId: drive.startedBy,
     refId: String(drive.id),
-    meta: { rolesRemoved, kicked, failures: roleFailures.length + kickFailures.length },
+    meta: { rolesRemoved, kicked: demoted, failures: roleFailures.length + kickFailures.length },
   });
   const role = await getDriveRole(guild, drive);
   await role?.delete('Verification drive finished').catch((err) => console.log(`Error deleting Unverified role: ${err}`));
 
   const failures = [
     ...(roleFailures.length ? [`Could not remove roles from (${roleFailures.length}):`, ...roleFailures, ''] : []),
-    ...(kickFailures.length ? [`Could not kick from the group (${kickFailures.length}):`, ...kickFailures] : []),
+    ...(kickFailures.length ? [`Could not demote and queue for removal (${kickFailures.length}):`, ...kickFailures] : []),
   ];
   await sendToChannel(guild, CHANNELS.TRANSACTIONS, {
     content:
-      `**Verification drive finished.** Removed roles from ${rolesRemoved} unverified E&L members and kicked ${kicked} unlinked members from the Roblox group.` +
+      `**Verification drive finished.** Removed roles from ${rolesRemoved} unverified E&L members and queued ${demoted} unlinked members for manual Roblox group removal after demotion to Suspended.` +
       (failures.length ? ` ${roleFailures.length + kickFailures.length} failed; see the attached list.` : ''),
     files: [
       planFile(plan, `verify-drive-${drive.id}-removed.txt`),
@@ -344,7 +347,7 @@ export async function executePurge(guild: Guild, drive: VerifyDrive): Promise<Pu
     allowedMentions: { parse: [] },
   }).catch((err) => console.log(`Failed to log verification drive result: ${err}`));
 
-  return { rolesRemoved, roleFailures, kicked, kickFailures, protectedUnlinked: plan.protectedUnlinked.length };
+  return { rolesRemoved, roleFailures, demoted, kickFailures, protectedUnlinked: plan.protectedUnlinked.length };
 }
 
 /** Takes the Unverified role off a member who just verified. Never throws. */
