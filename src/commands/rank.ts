@@ -1,5 +1,5 @@
 import { Command } from '@sapphire/framework';
-import { InteractionContextType, MessageFlags } from 'discord.js';
+import { InteractionContextType, MessageFlags, PermissionFlagsBits } from 'discord.js';
 import { GUILD_ID } from '../lib/constants';
 import { guildOnly, type GuildCommandInteraction } from '../lib/discord';
 import { UserData } from '../lib/database/models';
@@ -61,7 +61,7 @@ export class RankCommand extends Command {
           .setName('rank')
           .setDescription('Temporary developer-only test for Roblox group rank changes.')
           .setContexts(InteractionContextType.Guild)
-          .setDefaultMemberPermissions('Administrator')
+          .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
           .addUserOption((option) => option.setName('user').setDescription('Linked Discord member to rank').setRequired(true))
           .addIntegerOption((option) =>
             option
