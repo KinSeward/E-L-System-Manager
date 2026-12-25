@@ -417,7 +417,7 @@ export function startScheduledJobs(guild: Guild) {
 
   // Replies to each still-pending log every 12 hours after the 24-hour review window.
   const logReviewBumpRefresh = new CronJob(
-    `0 0 4,16 * * *`,
+    `0 0 */12 * * *`,
     runJob('log-review-bumps', () => bumpStaleLogs(guild)),
     null,
     true,
