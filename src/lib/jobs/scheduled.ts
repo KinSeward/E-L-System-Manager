@@ -320,19 +320,32 @@ export function startScheduledJobs(guild: Guild) {
       const requests = await KickRequest.findAll({ where: { status: 'pending' } });
       if (requests.length === 0) return;
 
-      const lines = requests.map((request) => {
+      const lines: string[] = [];
+      for (const request of requests) {
         const identity = request.discordId ? `<@${request.discordId}> / ` : '';
         const name = request.robloxName ? ` (${request.robloxName})` : '';
         const previous = request.previousRank !== null ? `; previous rank ${request.previousRank}` : '';
-        return `- ${identity}https://www.roblox.com/users/${request.robloxId}/profile${name}${previous}; ${request.reason}`;
-      });
-      for (let start = 0; start < lines.length; start += 10) {
-        const chunk = lines.slice(start, start + 10).join('\n');
+        let nextStep: string;
+        try {
+          const currentRank = await roblox.getRankInGroup(request.robloxId);
+          if (currentRank === 0) {
+            nextStep = 'not currently in the group; please manually verify this before moving on';
+          } else if (currentRank === 1) {
+            nextStep = 'Awaiting manual removal.';
+          } else {
+            await roblox.setRank(request.robloxId, 1);
+            nextStep = 'Awaiting manual removal.';
+          }
+        } catch (error) {
+          console.error(`Could not prepare Roblox kick request ${request.id} for user ${request.robloxId}`, error);
+          nextStep = 'automatic demotion failed; awaiting manual removal.';
+        }
+        lines.push(`- ${identity}${request.robloxId} ${name}${previous}; ${request.reason}; ${nextStep}`);
+      }
+      for (let start = 0; start < lines.length; start += 6) {
+        const chunk = lines.slice(start, start + 6).join('\n');
         await sendToChannel(guild, CHANNELS.EXEC_CHAT, {
-          content:
-            `**Daily Roblox kick list**\n` +
-            `${chunk}\n` +
-            `These users should be demoted to Suspended rank first and then removed manually from the Roblox group.`,
+          content: `**Daily Kick List**\n${chunk}`,
           allowedMentions: { parse: [] },
         });
       }
