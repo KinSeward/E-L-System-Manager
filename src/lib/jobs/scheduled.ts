@@ -329,7 +329,8 @@ export function startScheduledJobs(guild: Guild) {
         try {
           const currentRank = await roblox.getRankInGroup(request.robloxId);
           if (currentRank === 0) {
-            nextStep = 'not currently in the group; please manually verify this before moving on';
+            await request.update({ status: 'resolved', resolvedAt: new Date() });
+            continue;
           } else if (currentRank === 1) {
             nextStep = 'Awaiting manual removal.';
           } else {
