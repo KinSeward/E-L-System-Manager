@@ -1,8 +1,7 @@
 // Every Roblox call the bot makes goes through this file.
 //
-// Open Cloud (API key) does everything we support: reading users, reading memberships, and changing group roles.
+// Public Roblox endpoints handle user profiles and non-E&L group reads; Open Cloud handles E&L group membership and role changes.
 // Roblox removals are handled manually: this bot demotes users to Suspended rank and stores a kick request.
-// Other groups (the main group, other departments) are only ever read, through public endpoints.
 import { setTimeout as sleep } from 'node:timers/promises';
 import { configureServer, fetchApi } from 'rozod';
 import { getGroupsGroupidRoles, getGroupsGroupidRolesRolesetidUsers } from 'rozod/endpoints/groupsv1';
@@ -103,8 +102,10 @@ async function getMembership(userId: string | number, group = GROUP): Promise<Me
 
 /** The member's rank number (1-255) in the E&L group, or 0 if they are not in it. */
 export async function getRankInGroup(userId: string | number): Promise<number> {
-  const ranks = await getGroupRanks(userId);
-  return ranks.get(ROBLOX_GROUP_ID) ?? 0;
+  const membership = await getMembership(userId);
+  if (!membership) return 0;
+  const roles = await getGroupRoles();
+  return roles.find((role) => role.path === membership.rolePath)?.rank ?? 0;
 }
 
 /**
