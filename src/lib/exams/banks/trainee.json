@@ -98,15 +98,15 @@
     {
       "id": 8,
       "category": "Department Policies",
-      "question": "What is required before an E&L member may enter the Reserve (anywhere outside the exclusion zone)?",
+      "question": "What escort is required for E&L members to enter the Reserve?",
       "options": {
         "A": "A Logistics Technician+ escort",
-        "B": "An Island Ranger or Specialist Logistics Technician+ escort",
-        "C": "A Ranger/Combat Engineer escort",
+        "B": "A Specialist Logistics Technician+ escort",
+        "C": "At least one Island Ranger or eligible Combat Engineer escort",
         "D": "Approval from a Field Ranger+ over the radio"
       },
       "correctAnswer": "C",
-      "explanation": "Rule 4.1: E&L are not permitted to enter the Reserve without an Island Ranger or Combat Engineer escort."
+      "explanation": "E&L members must have an Island Ranger or eligible Combat Engineer escort to enter the Reserve. A Combat Engineer may replace an Island Ranger when needed."
     },
     {
       "id": 9,
@@ -189,28 +189,28 @@
     {
       "id": 15,
       "category": "Department Policies",
-      "question": "Five C.I. staff members are travelling onto the Reserve together. What is the minimum number of Island Rangers required?",
+      "question": "Five C.I. staff members are travelling into the Reserve together in one vehicle. What is the minimum escort requirement?",
       "options": {
-        "A": "5, one per staff member",
-        "B": "1",
-        "C": "2, as more than 4 staff exceeds a single Ranger's escort limit",
-        "D": "3, one for every two staff members"
+        "A": "Five Island Rangers, one per staff member",
+        "B": "One Island Ranger or eligible Combat Engineer for the vehicle",
+        "C": "Two Island Rangers, because more than four staff are travelling",
+        "D": "One Island Ranger for every two staff members"
       },
       "correctAnswer": "B",
-      "explanation": "Rules 4.1.1/4.1.2: at least 1 Island Ranger is required for any entry into the Reserve, and multiple C.I. staff may travel together with just 1 IR."
+      "explanation": "At least one Island Ranger or eligible Combat Engineer is required for each vehicle entering the Reserve. Multiple E&L members may travel together with one escort."
     },
     {
       "id": 16,
       "category": "Department Policies",
-      "question": "What must E&L members wear before leaving the Exclusion Zone?",
+      "question": "What must E&L members wear before leaving the Exclusion Zone to enter the Reserve?",
       "options": {
-        "A": "Their regular uniform with a helmet",
-        "B": "The Reserve uniform, changed into once outside the Exclusion Zone",
-        "C": "The appropriate Reserve uniform",
-        "D": "Technician Overalls with a helmet"
+        "A": "Regular non-Reserve uniform with a helmet.",
+        "B": "Appropriate Reserve uniform and helmet.",
+        "C": "Appropriate Reserve uniform, with a helmet being optional.",
+        "D": "Geothermal Suit."
       },
-      "correctAnswer": "C",
-      "explanation": "Rule 2.2: E&L members must wear the appropriate Reserve uniform before leaving the Exclusion Zone. Inside the Exclusion Zone the regular uniform is worn and helmets are optional (Rule 2.1)."
+      "correctAnswer": "B",
+      "explanation": "According to Rules 2.1 and 2.2, E&L members must wear their regular non-Reserve uniform within the Exclusion Zone, where helmets are optional. Before leaving the Exclusion Zone, they must wear the appropriate Reserve uniform and helmet."
     },
     {
       "id": 17,
@@ -501,28 +501,28 @@
     {
       "id": 39,
       "category": "Build-Logging",
-      "question": "How do you select the area for the Map Overview screenshot in a Build-Log?",
+      "question": "Which two screenshots are mandatory when submitting a Build-Log?",
       "options": {
-        "A": "Hold Shift + LMB on the in-game map",
-        "B": "Hold Ctrl + LMB on the in-game map",
-        "C": "Hold Shift + RMB on the in-game map",
-        "D": "Hold Alt + LMB on the in-game map"
+        "A": "A map overview and an in-game screenshot showing the build and your username",
+        "B": "Two screenshots of the build from different angles",
+        "C": "A screenshot of the map and a screenshot of the Discord log",
+        "D": "A screenshot of your inventory and a screenshot of the build"
       },
       "correctAnswer": "A",
-      "explanation": "Open the in-game map and hold Shift + LMB to select the area covering your entire build."
+      "explanation": "Every Build-Log must include a Map Overview showing the selected build area and an in-game screenshot showing the build, player list, and your username/rank."
     },
     {
       "id": 40,
       "category": "Electricity",
-      "question": "How do you open the wiring UI to connect a deployable to a generator?",
+      "question": "Which tool is used to connect powered deployables to generators?",
       "options": {
-        "A": "Equip the Wrench, press C, then press B",
-        "B": "Equip the Engineer Tablet, press B, then press C",
-        "C": "Equip the Wrench, press B, then press C",
-        "D": "Equip the Wrench and press V"
+        "A": "Engineer Tablet",
+        "B": "Fuel Can",
+        "C": "Wrench and Toolbox",
+        "D": "Binoculars"
       },
       "correctAnswer": "C",
-      "explanation": "With the Wrench equipped, press B, then C to open the wiring UI."
+      "explanation": "The Wrench and Toolbox are used to build deployables, maintain equipment, and connect powered structures to generators."
     },
     {
       "id": 41,
@@ -542,13 +542,13 @@
       "category": "Equipment",
       "question": "How many charges does the Flare Gun have?",
       "options": {
-        "A": "Two",
-        "B": "Three, one for each mode",
-        "C": "Five",
-        "D": "One"
+        "A": "One",
+        "B": "Two",
+        "C": "Three",
+        "D": "Five"
       },
-      "correctAnswer": "D",
-      "explanation": "The Flare Gun has only one charge. Modes (press V): Marker, SOS, Pickup."
+      "correctAnswer": "C",
+      "explanation": "The Flare Gun has 3 charges. Its modes are Marker, SOS, and Pickup."
     },
     {
       "id": 43,
@@ -566,29 +566,28 @@
     {
       "id": 44,
       "category": "Equipment",
-      "question": "Which key turns on night vision on the Binoculars?",
+      "question": "What are Binoculars primarily used for?",
       "options": {
-        "A": "V",
-        "B": "B",
-        "C": "N",
-        "D": "F"
+        "A": "Repairing damaged structures",
+        "B": "Observing distant locations and checking for possible dangers",
+        "C": "Connecting deployables to generators",
+        "D": "Refuelling vehicles"
       },
-      "correctAnswer": "C",
-      "explanation": "Press N to turn on night vision."
+      "correctAnswer": "B",
+      "explanation": "Binoculars allow E&L members to observe distant locations without approaching them, check structures, and spot possible dangers."
     },
     {
       "id": 45,
-      "disabled": true,
       "category": "Equipment",
-      "question": "How many Geothermic Suits are in one Geothermal Suit Pack?",
+      "question": "When is a Geothermal Suit required at the Geothermal Plant?",
       "options": {
-        "A": "Three",
-        "B": "Four",
-        "C": "Five",
-        "D": "Six"
+        "A": "Whenever you enter the plant",
+        "B": "Only during a Reserve Maintenance Patrol",
+        "C": "During a Geothermal overheat",
+        "D": "When refuelling a generator"
       },
       "correctAnswer": "C",
-      "explanation": "A Geothermal Suit Pack is a sealed crate of five suits (hold E to take one)."
+      "explanation": "The Geothermal Suit is required when entering the Geothermal Plant during an overheat. It can be obtained from the Geothermal Emergency Locker at the Logistics Depot."
     },
     {
       "id": 46,
@@ -644,16 +643,16 @@
     },
     {
       "id": 50,
-      "category": "Radio Towers",
-      "question": "What happens to radio communications when a Radio Tower is destroyed?",
+      "category": "Radar Dishes",
+      "question": "What are the Radar Dishes responsible for?",
       "options": {
-        "A": "Messages become scrambled until the storm passes",
-        "B": "Only Reserve radio messages stop working until it is repaired",
-        "C": "Messages are delayed until it is repaired",
-        "D": "Messages become scrambled and unreadable until it is repaired"
+        "A": "Providing power to the Geothermal Plant",
+        "B": "Maintaining radio and signal traffic across the C.I. island",
+        "C": "Tracking vehicles inside the Exclusion Zone",
+        "D": "Providing weather forecasts to C.I. staff"
       },
-      "correctAnswer": "D",
-      "explanation": "When a tower is destroyed, all radio messages become scrambled until the tower is repaired."
+      "correctAnswer": "B",
+      "explanation": "The Human Sector Dish handles signal traffic around the Exclusion Zone and C.I. island. The Reserve Dish also handles signal traffic on the Reserve and across the island."
     }
   ]
 }
