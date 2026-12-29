@@ -7,11 +7,10 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { configureServer, fetchApi } from 'rozod';
 import { getGroupsGroupidRoles, getGroupsGroupidRolesRolesetidUsers } from 'rozod/endpoints/groupsv1';
 import { getUsersUseridGroupsRoles } from 'rozod/endpoints/groupsv2';
-import { postUsernamesUsers } from 'rozod/endpoints/usersv1';
+import { getUsersUserid, postUsernamesUsers } from 'rozod/endpoints/usersv1';
 import {
   getCloudV2GroupsGroupIdMemberships,
   getCloudV2GroupsGroupIdRoles,
-  getCloudV2UsersUserId,
   postCloudV2GroupsGroupIdMembershipsMembershipIdAssignRole,
   postCloudV2GroupsGroupIdMembershipsMembershipIdUnassignRole,
 } from 'rozod/opencloud/v2/cloud';
@@ -33,8 +32,8 @@ export interface RobloxUser {
 }
 
 export async function getRobloxUser(userId: string | number): Promise<RobloxUser> {
-  const user = await fetchApi(getCloudV2UsersUserId, { user_id: String(userId) }, { throwOnError: true });
-  return { id: user.id, name: user.name, displayName: user.displayName };
+  const user = await fetchApi(getUsersUserid, { userId: Number(userId) }, { throwOnError: true });
+  return { id: String(user.id), name: user.name, displayName: user.displayName };
 }
 
 /** Looks up a Roblox account by username (public endpoint, case-insensitive). Returns null if no such account exists. */
@@ -104,10 +103,8 @@ async function getMembership(userId: string | number, group = GROUP): Promise<Me
 
 /** The member's rank number (1-255) in the E&L group, or 0 if they are not in it. */
 export async function getRankInGroup(userId: string | number): Promise<number> {
-  const membership = await getMembership(userId);
-  if (!membership) return 0;
-  const roles = await getGroupRoles();
-  return roles.find((role) => role.path === membership.rolePath)?.rank ?? 0;
+  const ranks = await getGroupRanks(userId);
+  return ranks.get(ROBLOX_GROUP_ID) ?? 0;
 }
 
 /**
