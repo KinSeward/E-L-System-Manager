@@ -123,7 +123,7 @@ export function startScheduledJobs(guild: Guild) {
       await guild.members.fetch();
       const role = await guild.roles.fetch(ROLES.NITRO_BOOSTER);
       if (!role) throw new Error(`Role ${ROLES.NITRO_BOOSTER} does not exist`);
-      let list = '';
+      const boosters: { userId: string; premiumSince: number; months: number }[] = [];
       // One member's failure doesn't stop the others; failures are reported after processing everyone.
       const failed: string[] = [];
       for (const member of role.members.values()) {
@@ -135,12 +135,16 @@ export function startScheduledJobs(guild: Guild) {
             await adjustTokens(member.id, newtokens, {}, transaction);
             await recordEvent('tokens_awarded', { subjectId: member.id, amount: newtokens, meta: { source: 'nitro', months } }, transaction);
           });
-          list += `* <@${member.id}> (${months} Months) \n`;
+          boosters.push({ userId: member.id, premiumSince: prem, months });
         } catch (error) {
           console.error(`Failed to pay nitro tokens to ${member.id}`, error);
           failed.push(member.id);
         }
       }
+      const list = boosters
+        .sort((a, b) => a.premiumSince - b.premiumSince)
+        .map(({ userId, months }) => `* <@${userId}> (${months} Months) \n`)
+        .join('');
       if (list !== '') {
         await sendToChannel(guild, CHANNELS.NOTICES, { content: `Thank you to our Nitro Boosters for their continued support: \n ${list}` });
       }
